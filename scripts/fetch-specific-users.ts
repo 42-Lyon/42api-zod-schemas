@@ -26,7 +26,7 @@ const SPECIFIC_RESOURCES: SpecificResourceConfig[] = [
 	{
 		name: "user",
 		singleItemEndpointPrefix: "/v2/users/",
-		ids: ["chmaubla", "ibertran", "cameo", "cdomet-d", "ohrete", "adegas", "nguez"],
+		ids: ["chmaubla", "ibertran", "cameo", "cdomet-d", "ohrete", "adegas", "nguez", "gcaixeta"],
 	},
 ];
 
