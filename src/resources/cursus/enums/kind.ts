@@ -9,6 +9,7 @@ const kinds = [
 	"piscine_community",
 	"piscine_deprecated",
 	"professional_training",
+	"professional_training_deprecated",
 ] as const;
 
 export const intraCursusKindSchema = z.enum(kinds);
