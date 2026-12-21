@@ -2,6 +2,7 @@ import z from "zod";
 
 const kinds = [
 	"external",
+	"external_deprecated",
 	"main",
 	"main_deprecated",
 	"piscine",
