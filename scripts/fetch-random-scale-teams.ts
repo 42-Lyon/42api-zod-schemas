@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { randomScaleTeamsFixture } from "./fixtures.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -34,9 +35,9 @@ async function main() {
 		scopes: SCOPES,
 	});
 
-	const fixturesDir = join(__dirname, "../tests/resources/fixtures");
+	const fixturesDir = join(__dirname, "../tests/fixtures");
 	mkdirSync(fixturesDir, { recursive: true });
-	const outputPath = join(fixturesDir, `scale_teams_random.json`);
+	const outputPath = join(fixturesDir, `${randomScaleTeamsFixture}.json`);
 
 	const total = Number(process.argv[2]) || 100;
 	const minId = 1;

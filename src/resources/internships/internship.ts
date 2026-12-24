@@ -1,14 +1,14 @@
 import z from "zod";
-import { intraUserSchema } from "../users/users.js";
+import { intraDate } from "../../lib/date.js";
+import { intraUserSchema } from "../users/user.js";
+import { intraInternshipStateSchema } from "./lib/enums.js";
 
-const stateSchema = z.enum(["generated", "invalidated", "need_validation", "uploaded"]);
-
-export const intraInternshipSchema = z.looseObject({
+export const intraInternshipSchema = z.object({
 	id: z.number(),
 	administration_id: z.number(),
 	offer_id: z.number().nullable(),
 	language_id: z.number(),
-	state: stateSchema,
+	state: intraInternshipStateSchema,
 	days: z.string(),
 	user_address: z.string(),
 	user_postal: z.string(),
@@ -35,17 +35,17 @@ export const intraInternshipSchema = z.looseObject({
 	internship_country: z.string(),
 	contract_type: z.string(),
 	subject: z.string(),
-	start_at: z.coerce.date(),
-	end_at: z.coerce.date(),
+	start_at: intraDate,
+	end_at: intraDate,
 	duration: z.number(),
 	nb_days: z.number(),
 	nb_hours: z.number(),
 	movement: z.string().nullable(),
 	salary: z.number(),
 	currency: z.string(),
-	breach_at: z.coerce.date().nullable(),
-	convention: z.looseObject({
-		convention: z.looseObject({
+	breach_at: intraDate.nullable(),
+	convention: z.object({
+		convention: z.object({
 			url: z.string().nullable(),
 		}),
 	}),
@@ -55,4 +55,3 @@ export const intraInternshipSchema = z.looseObject({
 });
 
 export type IntraInternship = z.infer<typeof intraInternshipSchema>;
-export type IntraInternshipState = z.infer<typeof stateSchema>;

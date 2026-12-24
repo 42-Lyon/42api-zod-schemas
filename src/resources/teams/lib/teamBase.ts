@@ -1,20 +1,22 @@
 import z from "zod";
+import { intraTeamStatusSchema } from "./enums.js";
+import { intraDate } from "../../../lib/date.js";
 
-export const teamBase = z.looseObject({
+export const teamBase = z.object({
 	id: z.number(),
 	name: z.string(),
-	url: z.string(),
+	url: z.httpUrl(),
 	final_mark: z.number().nullable(),
 	project_id: z.number(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
-	status: z.string(),
-	terminating_at: z.coerce.date().nullable(),
+	created_at: intraDate,
+	updated_at: intraDate,
+	status: intraTeamStatusSchema,
+	terminating_at: intraDate.nullable(),
 	users: z.array(
-		z.looseObject({
+		z.object({
 			id: z.number(),
 			login: z.string(),
-			url: z.string(),
+			url: z.httpUrl(),
 			leader: z.boolean(),
 			occurrence: z.number(),
 			validated: z.boolean(),
@@ -26,8 +28,8 @@ export const teamBase = z.looseObject({
 	"closed?": z.boolean().nullable(),
 	repo_url: z.string().nullable(),
 	repo_uuid: z.string(),
-	locked_at: z.coerce.date().nullable(),
-	closed_at: z.coerce.date().nullable(),
+	locked_at: intraDate.nullable(),
+	closed_at: intraDate.nullable(),
 	project_session_id: z.number(),
 	project_gitlab_path: z.string().nullable(),
 });

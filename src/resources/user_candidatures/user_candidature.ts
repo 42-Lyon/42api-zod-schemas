@@ -1,11 +1,12 @@
 import z from "zod";
-import { intraGenderSchema } from "./lib/enums.js";
+import { intraDate } from "../../lib/date.js";
+import { intraUserCandidatureGenderSchema } from "./lib/enums.js";
 
-export const intraUserCandidaturesSchema = z.looseObject({
+export const intraUserCandidatureSchema = z.object({
 	id: z.number(),
 	user_id: z.number(),
-	birth_date: z.coerce.date().nullable(),
-	gender: intraGenderSchema.nullable(),
+	birth_date: intraDate.nullable(),
+	gender: intraUserCandidatureGenderSchema.nullable(),
 	zip_code: z.string().nullable(),
 	country: z.string().nullable(),
 	birth_city: z.string().nullable(),
@@ -24,10 +25,10 @@ export const intraUserCandidaturesSchema = z.looseObject({
 	max_level_logic: z.number().nullable(),
 	other_information: z.string().nullable(),
 	language: z.string().nullable(),
-	meeting_date: z.coerce.date().nullable(),
-	piscine_date: z.coerce.date().nullable(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	meeting_date: intraDate.nullable(),
+	piscine_date: intraDate.nullable(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	phone: z.string().nullable(),
 	email: z.string(),
 	pin: z.string().nullable(),
@@ -35,4 +36,4 @@ export const intraUserCandidaturesSchema = z.looseObject({
 	hidden_phone: z.boolean().nullable(),
 });
 
-export type IntraUserCandidatures = z.infer<typeof intraUserCandidaturesSchema>;
+export type IntraUserCandidature = z.infer<typeof intraUserCandidatureSchema>;

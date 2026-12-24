@@ -1,34 +1,18 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
+import { languageBase } from "../languages/lib/languageBase.js";
+import { campusBase } from "./lib/campusBase.js";
 
-export const intraCampusSchema = z.looseObject({
-	id: z.number(),
-	name: z.string(),
-	time_zone: z.string(),
-	language: z.looseObject({
-		id: z.number(),
-		name: z.string(),
-		identifier: z.string(),
-	}),
-	users_count: z.number(),
-	vogsphere_id: z.number().nullable(),
-	country: z.string(),
-	address: z.string(),
-	zip: z.string(),
-	city: z.string(),
-	website: z.string(),
-	facebook: z.string(),
-	twitter: z.string(),
-	active: z.boolean(),
-	public: z.boolean(),
-	email_extension: z.string().nullable(),
-	default_hidden_phone: z.boolean(),
+export const intraCampusSchema = campusBase.extend({
+	// /v2/campus returns the language without its timestamps
+	language: languageBase.pick({ id: true, name: true, identifier: true }),
 	endpoint: z
-		.looseObject({
+		.object({
 			id: z.number(),
 			url: z.string(),
 			description: z.string(),
-			created_at: z.coerce.date(),
-			updated_at: z.coerce.date(),
+			created_at: intraDate,
+			updated_at: intraDate,
 		})
 		.nullable(),
 });
