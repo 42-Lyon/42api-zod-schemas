@@ -18,9 +18,9 @@
 	"scripts": {
 		"build": "tsc",
 		"prepublishOnly": "rm -rf dist && npm run build",
-		"test": "NODE_OPTIONS=--experimental-vm-modules jest",
-		"test:watch": "NODE_OPTIONS=--experimental-vm-modules jest --watch",
-		"fetch-fixtures": "node --loader ts-node/esm scripts/fetch-fixtures.ts",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"fetch-fixtures": "node scripts/fetch-fixtures.ts",
 		"format": "prettier --write .",
 		"prettier": "prettier --check ."
 	},
@@ -29,15 +29,11 @@
 	},
 	"devDependencies": {
 		"@ibertran/fortytwo-intra-client": "^5.1.0",
-		"@jest/globals": "^30.5.2",
-		"@types/jest": "^30.0.0",
 		"@types/node": "^26.6.12",
 		"dotenv": "^18.0.10",
-		"jest": "^30.5.2",
 		"prettier": "^3.10.3",
-		"ts-jest": "^29.4.15",
-		"ts-node": "^10.9.2",
-		"typescript": "^6.0.3",
+		"typescript": "^7.1.2",
+		"vitest": "^5.1.2",
 		"zod": "^4.6.7"
 	},
 	"files": [

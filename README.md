@@ -133,6 +133,8 @@ Everything is exported from the package root. Each enum `IntraX` below is export
 
 ### Development
 
+Requires Node 22.18 or later: the scripts in `scripts/` run as TypeScript directly, and the tests use Vitest.
+
 ```bash
 cp .env.example .env    # then fill in your 42 API app credentials
 npm run fetch-fixtures  # saves API responses to tests/resources/fixtures (git-ignored)
@@ -140,7 +142,7 @@ npm test
 npm run format
 ```
 
-The full users of `/v2/users/:id` are fetched by `node --loader ts-node/esm scripts/fetch-specific-users.ts`.
+The full users of `/v2/users/:id` are fetched by `node scripts/fetch-specific-users.ts`.
 
 To add a schema: add its route to `scripts/fetch-fixtures.ts`, write `tests/resources/<route>.ts` with `testSchemaWithFixtures`, and export it from `src/index.ts`.
 
