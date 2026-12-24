@@ -1,7 +1,7 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
 import { campusBase } from "../campus/lib/campusBase.js";
-import { intraCursusKindSchema } from "../cursus/lib/enums.js";
+import { cursusBase } from "../cursus/lib/cursusBase.js";
 import { intraProjectSessionTeamBehaviourSchema } from "./lib/enums.js";
 
 const intraProjectSessionSchema = z.looseObject({
@@ -40,42 +40,27 @@ const intraProjectSessionSchema = z.looseObject({
 	minimum_mark: z.number(),
 });
 
+const intraProjectReferenceSchema = z.looseObject({
+	id: z.number(),
+	name: z.string(),
+	slug: z.string(),
+	url: z.httpUrl(),
+});
+
 export const intraProjectSchema = z.looseObject({
 	id: z.number(),
 	name: z.string(),
 	slug: z.string(),
 	difficulty: z.number().nullable(),
-	parent: z
-		.looseObject({
-			id: z.number(),
-			name: z.string(),
-			slug: z.string(),
-			url: z.httpUrl(),
-		})
-		.nullable(),
-	children: z.array(
-		z.looseObject({
-			id: z.number(),
-			name: z.string(),
-			slug: z.string(),
-			url: z.httpUrl(),
-		}),
-	),
+	parent: intraProjectReferenceSchema.nullable(),
+	children: z.array(intraProjectReferenceSchema),
 	attachments: z.array(z.unknown()),
 	created_at: intraDate,
 	updated_at: intraDate,
 	exam: z.boolean(),
 	git_id: z.number().nullable(),
 	repository: z.string().nullable(),
-	cursus: z.array(
-		z.looseObject({
-			id: z.number(),
-			created_at: intraDate,
-			name: z.string(),
-			slug: z.string(),
-			kind: intraCursusKindSchema,
-		}),
-	),
+	cursus: z.array(cursusBase),
 	campus: z.array(campusBase),
 	videos: z.array(z.unknown()),
 	project_sessions: z.array(intraProjectSessionSchema),

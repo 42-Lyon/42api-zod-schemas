@@ -1,7 +1,7 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
 import { campusBase } from "../campus/lib/campusBase.js";
-import { intraCursusKindSchema } from "../cursus/lib/enums.js";
+import { cursusBase } from "../cursus/lib/cursusBase.js";
 import { questBase } from "./lib/questBase.js";
 
 export const intraQuestSchema = questBase.extend({
@@ -17,13 +17,7 @@ export const intraQuestSchema = questBase.extend({
 			description: z.string(),
 		})
 		.nullable(),
-	cursus: z.looseObject({
-		id: z.number(),
-		created_at: intraDate,
-		name: z.string(),
-		slug: z.string(),
-		kind: intraCursusKindSchema,
-	}),
+	cursus: cursusBase,
 	campus: campusBase.nullable(),
 });
 

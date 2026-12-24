@@ -1,64 +1,11 @@
 import z from "zod";
-import { intraDate } from "../../lib/date.js";
-import { intraTeamStatusSchema } from "../teams/lib/enums.js";
+import { teamBase } from "../teams/lib/teamBase.js";
 import { intraUserSchema } from "../users/user.js";
-import { intraProjectsUserStatusSchema } from "./lib/enums.js";
+import { projectsUserBase } from "./lib/projectsUserBase.js";
 
-const intraProjectsUserProjectSchema = z.looseObject({
-	id: z.number(),
-	name: z.string(),
-	slug: z.string(),
-	parent_id: z.number().nullable(),
-});
-
-const intraProjectsUserTeamMemberSchema = z.looseObject({
-	id: z.number(),
-	login: z.string(),
-	url: z.httpUrl(),
-	leader: z.boolean(),
-	occurrence: z.number(),
-	validated: z.boolean(),
-	projects_user_id: z.number(),
-});
-
-const intraProjectsUserTeamSchema = z.looseObject({
-	id: z.number(),
-	name: z.string(),
-	url: z.httpUrl(),
-	final_mark: z.number().nullable(),
-	project_id: z.number(),
-	created_at: intraDate,
-	updated_at: intraDate,
-	status: intraTeamStatusSchema,
-	terminating_at: intraDate.nullable(),
-	users: z.array(intraProjectsUserTeamMemberSchema),
-	"locked?": z.boolean(),
-	"validated?": z.boolean().nullable(),
-	"closed?": z.boolean(),
-	repo_url: z.string().nullable(),
-	repo_uuid: z.string(),
-	locked_at: intraDate.nullable(),
-	closed_at: intraDate.nullable(),
-	project_session_id: z.number(),
-	project_gitlab_path: z.string().nullable(),
-});
-
-export const intraProjectsUserSchema = z.looseObject({
-	id: z.number(),
-	occurrence: z.number(),
-	final_mark: z.number().nullable(),
-	status: intraProjectsUserStatusSchema,
-	"validated?": z.boolean().nullable(),
-	current_team_id: z.number().nullable(),
-	project: intraProjectsUserProjectSchema,
-	cursus_ids: z.array(z.number()),
+export const intraProjectsUserSchema = projectsUserBase.extend({
 	user: intraUserSchema,
-	teams: z.array(intraProjectsUserTeamSchema),
-	marked_at: intraDate.nullable(),
-	marked: z.boolean(),
-	retriable_at: intraDate.nullable(),
-	created_at: intraDate,
-	updated_at: intraDate,
+	teams: z.array(teamBase),
 });
 
 export type IntraProjectsUser = z.infer<typeof intraProjectsUserSchema>;

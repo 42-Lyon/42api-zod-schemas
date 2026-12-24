@@ -1,5 +1,6 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
+import { microUser } from "../users/lib/microUser.js";
 
 export const intraTransactionSchema = z.looseObject({
 	id: z.number(),
@@ -8,11 +9,7 @@ export const intraTransactionSchema = z.looseObject({
 	transactable_id: z.number().nullable(),
 	transactable_type: z.string(),
 	reason: z.string(),
-	user: z.looseObject({
-		id: z.number(),
-		login: z.string(),
-		url: z.string(),
-	}),
+	user: microUser,
 	options: z
 		.array(
 			z.looseObject({

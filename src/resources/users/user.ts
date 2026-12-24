@@ -1,12 +1,9 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
+import { achievementBase } from "../achievements/lib/achievementBase.js";
 import { campusBase } from "../campus/lib/campusBase.js";
-import {
-	intraAchievementKindSchema,
-	intraAchievementTierSchema,
-} from "../achievements/lib/enums.js";
-import { intraCursusKindSchema } from "../cursus/lib/enums.js";
-import { intraProjectsUserStatusSchema } from "../projects/lib/enums.js";
+import { cursusUserBase } from "../cursus/lib/cursusUserBase.js";
+import { projectsUserBase } from "../projects/lib/projectsUserBase.js";
 import { intraUserKindSchema } from "./lib/enums.js";
 
 export const intraUserImageSchema = z.looseObject({
@@ -47,73 +44,12 @@ export const intraUserSchema = z.looseObject({
 	"active?": z.boolean(),
 });
 
-const intraUserCursusUserSchema = z.looseObject({
-	id: z.number(),
-	begin_at: intraDate,
-	end_at: intraDate.nullable(),
-	grade: z.string().nullable(),
-	level: z.number(),
-	skills: z.array(
-		z.looseObject({
-			id: z.number(),
-			name: z.string(),
-			level: z.number(),
-		}),
-	),
-	cursus_id: z.number(),
-	has_coalition: z.boolean(),
-	blackholed_at: intraDate.nullable(),
-	created_at: intraDate,
-	updated_at: intraDate,
-	user: intraUserSchema,
-	cursus: z.looseObject({
-		id: z.number(),
-		created_at: intraDate,
-		name: z.string(),
-		slug: z.string(),
-		kind: intraCursusKindSchema,
-	}),
-});
-
-const intraUserProjectsUserSchema = z.looseObject({
-	id: z.number(),
-	occurrence: z.number(),
-	final_mark: z.number().nullable(),
-	status: intraProjectsUserStatusSchema,
-	"validated?": z.boolean().nullable(),
-	current_team_id: z.number().nullable(),
-	project: z.looseObject({
-		id: z.number(),
-		name: z.string(),
-		slug: z.string(),
-		parent_id: z.number().nullable(),
-	}),
-	cursus_ids: z.array(z.number()),
-	marked_at: intraDate.nullable(),
-	marked: z.boolean(),
-	retriable_at: intraDate.nullable(),
-	created_at: intraDate,
-	updated_at: intraDate,
-});
-
 const intraUserLanguageUserSchema = z.looseObject({
 	id: z.number(),
 	language_id: z.number(),
 	user_id: z.number(),
 	position: z.number(),
 	created_at: intraDate,
-});
-
-const intraUserAchievementSchema = z.looseObject({
-	id: z.number(),
-	name: z.string(),
-	description: z.string(),
-	tier: intraAchievementTierSchema,
-	kind: intraAchievementKindSchema,
-	visible: z.boolean(),
-	image: z.string().nullable(),
-	nbr_of_success: z.number().nullable(),
-	users_url: z.string(),
 });
 
 const intraUserCampusUserSchema = z.looseObject({
@@ -189,10 +125,10 @@ const intraUserRoleSchema = z.looseObject({
 
 export const intraFullUserSchema = intraUserSchema.extend({
 	groups: z.array(intraUserGroupSchema),
-	cursus_users: z.array(intraUserCursusUserSchema),
-	projects_users: z.array(intraUserProjectsUserSchema),
+	cursus_users: z.array(cursusUserBase.extend({ user: intraUserSchema })),
+	projects_users: z.array(projectsUserBase),
 	languages_users: z.array(intraUserLanguageUserSchema),
-	achievements: z.array(intraUserAchievementSchema),
+	achievements: z.array(achievementBase),
 	titles: z.array(intraUserTitleSchema),
 	titles_users: z.array(intraUserTitleUserSchema),
 	partnerships: z.array(intraUserPartnershipSchema),

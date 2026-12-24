@@ -1,17 +1,11 @@
 import z from "zod";
-import { intraDate } from "../../../lib/date.js";
+import { languageBase } from "../../languages/lib/languageBase.js";
 
 export const campusBase = z.looseObject({
 	id: z.number(),
 	name: z.string(),
 	time_zone: z.string(),
-	language: z.looseObject({
-		id: z.number(),
-		name: z.string(),
-		identifier: z.string(),
-		created_at: intraDate,
-		updated_at: intraDate,
-	}),
+	language: languageBase,
 	users_count: z.number(),
 	vogsphere_id: z.number().nullable(),
 	country: z.string(),

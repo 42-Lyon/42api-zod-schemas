@@ -1,0 +1,24 @@
+import z from "zod";
+import { intraDate } from "../../../lib/date.js";
+import { cursusBase } from "./cursusBase.js";
+
+export const cursusUserBase = z.looseObject({
+	id: z.number(),
+	begin_at: intraDate,
+	end_at: intraDate.nullable(),
+	grade: z.string().nullable(),
+	level: z.number(),
+	skills: z.array(
+		z.looseObject({
+			id: z.number(),
+			name: z.string(),
+			level: z.number(),
+		}),
+	),
+	cursus_id: z.number(),
+	has_coalition: z.boolean(),
+	blackholed_at: intraDate.nullable(),
+	created_at: intraDate,
+	updated_at: intraDate,
+	cursus: cursusBase,
+});

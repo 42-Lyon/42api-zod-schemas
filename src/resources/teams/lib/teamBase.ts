@@ -5,7 +5,7 @@ import { intraDate } from "../../../lib/date.js";
 export const teamBase = z.looseObject({
 	id: z.number(),
 	name: z.string(),
-	url: z.string(),
+	url: z.httpUrl(),
 	final_mark: z.number().nullable(),
 	project_id: z.number(),
 	created_at: intraDate,
@@ -16,7 +16,7 @@ export const teamBase = z.looseObject({
 		z.looseObject({
 			id: z.number(),
 			login: z.string(),
-			url: z.string(),
+			url: z.httpUrl(),
 			leader: z.boolean(),
 			occurrence: z.number(),
 			validated: z.boolean(),

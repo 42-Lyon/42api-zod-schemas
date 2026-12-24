@@ -2,7 +2,7 @@ import z from "zod";
 import { intraDate } from "../../../lib/date.js";
 import { intraEventKindSchema } from "./enums.js";
 
-export const eventBase = z.object({
+export const eventBase = z.looseObject({
 	id: z.number(),
 	name: z.string(),
 	description: z.string(),
@@ -18,7 +18,7 @@ export const eventBase = z.object({
 	updated_at: intraDate,
 	prohibition_of_cancellation: z.number().nullable(),
 	waitlist: z
-		.object({
+		.looseObject({
 			id: z.number(),
 			waitlistable_id: z.number(),
 			waitlistable_type: z.string(),

@@ -1,34 +1,9 @@
 import z from "zod";
-import { intraDate } from "../../lib/date.js";
 import { intraUserSchema } from "../users/user.js";
-import { intraCursusKindSchema } from "./lib/enums.js";
+import { cursusUserBase } from "./lib/cursusUserBase.js";
 
-export const intraCursusUserSchema = z.looseObject({
-	id: z.number(),
-	begin_at: intraDate,
-	end_at: intraDate.nullable(),
-	grade: z.string().nullable(),
-	level: z.number(),
-	skills: z.array(
-		z.looseObject({
-			id: z.number(),
-			name: z.string(),
-			level: z.number(),
-		}),
-	),
-	cursus_id: z.number(),
-	has_coalition: z.boolean(),
-	blackholed_at: intraDate.nullable(),
-	created_at: intraDate,
-	updated_at: intraDate,
+export const intraCursusUserSchema = cursusUserBase.extend({
 	user: intraUserSchema,
-	cursus: z.looseObject({
-		id: z.number(),
-		created_at: intraDate,
-		name: z.string(),
-		slug: z.string(),
-		kind: intraCursusKindSchema,
-	}),
 });
 
 export type IntraCursusUser = z.infer<typeof intraCursusUserSchema>;

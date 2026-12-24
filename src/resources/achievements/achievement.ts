@@ -1,31 +1,10 @@
 import z from "zod";
-import { intraAchievementKindSchema, intraAchievementTierSchema } from "./lib/enums.js";
+import { achievementBase } from "./lib/achievementBase.js";
 
-export const intraAchievementSchema = z.looseObject({
-	id: z.number(),
-	name: z.string(),
-	description: z.string(),
-	tier: intraAchievementTierSchema,
-	kind: intraAchievementKindSchema,
-	visible: z.boolean(),
-	image: z.string().nullable(),
-	nbr_of_success: z.number().nullable(),
-	users_url: z.url(),
+export const intraAchievementSchema = achievementBase.extend({
 	campus: z.array(z.string()),
 	achievements: z.array(z.string()),
-	parent: z
-		.looseObject({
-			id: z.number(),
-			name: z.string(),
-			description: z.string(),
-			tier: intraAchievementTierSchema,
-			kind: intraAchievementKindSchema,
-			visible: z.boolean(),
-			image: z.string().nullable(),
-			nbr_of_success: z.number().nullable(),
-			users_url: z.url(),
-		})
-		.nullable(),
+	parent: achievementBase.nullable(),
 	title: z
 		.looseObject({
 			id: z.number(),

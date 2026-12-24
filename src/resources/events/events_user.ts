@@ -2,7 +2,7 @@ import z from "zod";
 import { intraUserSchema } from "../users/user.js";
 import { eventBase } from "./lib/eventBase.js";
 
-export const intraEventsUserSchema = z.object({
+export const intraEventsUserSchema = z.looseObject({
 	id: z.number(),
 	event_id: z.number(),
 	user_id: z.number(),
