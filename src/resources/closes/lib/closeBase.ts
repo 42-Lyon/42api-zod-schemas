@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../../lib/date.js";
 import { microUser } from "../../users/lib/micro.js";
 import { intraCloseKindSchema, intraCloseStateSchema } from "./enums.js";
 
@@ -7,10 +8,10 @@ export const closeBase = z.looseObject({
 	reason: z.string(),
 	state: intraCloseStateSchema,
 	kind: intraCloseKindSchema,
-	end_at: z.coerce.date().nullable(),
+	end_at: intraDate.nullable(),
 	primary_campus_id: z.number(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	user: microUser,
 	closer: microUser,
 });

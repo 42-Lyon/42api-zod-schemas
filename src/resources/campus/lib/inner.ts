@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../../lib/date.js";
 
 export const innerCampus = z.looseObject({
 	id: z.number(),
@@ -8,8 +9,8 @@ export const innerCampus = z.looseObject({
 		id: z.number(),
 		name: z.string(),
 		identifier: z.string(),
-		created_at: z.coerce.date(),
-		updated_at: z.coerce.date(),
+		created_at: intraDate,
+		updated_at: intraDate,
 	}),
 	users_count: z.number(),
 	vogsphere_id: z.number().nullable(),

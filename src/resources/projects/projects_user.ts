@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 import { intraUserSchema } from "../users/users.js";
 
 export const intraProjectsUserStatusSchema = z.enum([
@@ -34,18 +35,18 @@ const intraProjectsUserTeamSchema = z.looseObject({
 	url: z.httpUrl(),
 	final_mark: z.number().nullable(),
 	project_id: z.number(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	status: intraProjectsUserStatusSchema,
-	terminating_at: z.coerce.date().nullable(),
+	terminating_at: intraDate.nullable(),
 	users: z.array(intraProjectsUserTeamMemberSchema),
 	"locked?": z.boolean(),
 	"validated?": z.boolean().nullable(),
 	"closed?": z.boolean(),
 	repo_url: z.string().nullable(),
 	repo_uuid: z.string(),
-	locked_at: z.coerce.date().nullable(),
-	closed_at: z.coerce.date().nullable(),
+	locked_at: intraDate.nullable(),
+	closed_at: intraDate.nullable(),
 	project_session_id: z.number(),
 	project_gitlab_path: z.string().nullable(),
 });
@@ -61,11 +62,11 @@ export const intraProjectsUserSchema = z.looseObject({
 	cursus_ids: z.array(z.number()),
 	user: intraUserSchema,
 	teams: z.array(intraProjectsUserTeamSchema),
-	marked_at: z.coerce.date().nullable(),
+	marked_at: intraDate.nullable(),
 	marked: z.boolean(),
-	retriable_at: z.coerce.date().nullable(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	retriable_at: intraDate.nullable(),
+	created_at: intraDate,
+	updated_at: intraDate,
 });
 
 export type IntraProjectsUser = z.infer<typeof intraProjectsUserSchema>;

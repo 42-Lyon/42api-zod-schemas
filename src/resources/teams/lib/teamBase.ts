@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../../lib/date.js";
 
 export const teamBase = z.looseObject({
 	id: z.number(),
@@ -6,10 +7,10 @@ export const teamBase = z.looseObject({
 	url: z.string(),
 	final_mark: z.number().nullable(),
 	project_id: z.number(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	status: z.string(),
-	terminating_at: z.coerce.date().nullable(),
+	terminating_at: intraDate.nullable(),
 	users: z.array(
 		z.looseObject({
 			id: z.number(),
@@ -26,8 +27,8 @@ export const teamBase = z.looseObject({
 	"closed?": z.boolean().nullable(),
 	repo_url: z.string().nullable(),
 	repo_uuid: z.string(),
-	locked_at: z.coerce.date().nullable(),
-	closed_at: z.coerce.date().nullable(),
+	locked_at: intraDate.nullable(),
+	closed_at: intraDate.nullable(),
 	project_session_id: z.number(),
 	project_gitlab_path: z.string().nullable(),
 });

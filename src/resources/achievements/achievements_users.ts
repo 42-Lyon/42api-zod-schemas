@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 
 export const intraAchievementsUserSchema = z.looseObject({
 	id: z.number(),
@@ -7,8 +8,8 @@ export const intraAchievementsUserSchema = z.looseObject({
 	login: z.string(),
 	nbr_of_success: z.number().nullable(),
 	url: z.url(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 });
 
 export type IntraAchievementsUser = z.infer<typeof intraAchievementsUserSchema>;

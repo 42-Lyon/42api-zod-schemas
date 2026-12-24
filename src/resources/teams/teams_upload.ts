@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 import { teamUploadBase } from "./lib/teamUploadBase.js";
 
 export const intraTeamsUploadSchema = teamUploadBase.extend({
@@ -7,8 +8,8 @@ export const intraTeamsUploadSchema = teamUploadBase.extend({
 		evaluation_id: z.number(),
 		name: z.string(),
 		description: z.string(),
-		created_at: z.coerce.date(),
-		updated_at: z.coerce.date(),
+		created_at: intraDate,
+		updated_at: intraDate,
 	}),
 });
 

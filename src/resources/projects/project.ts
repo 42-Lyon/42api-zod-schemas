@@ -1,11 +1,12 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 import { innerCampus } from "../campus/lib/inner.js";
 
 const intraProjectSessionSchema = z.looseObject({
 	id: z.number(),
 	solo: z.boolean().nullable(),
-	begin_at: z.coerce.date(),
-	end_at: z.coerce.date().nullable(),
+	begin_at: intraDate.nullable(),
+	end_at: intraDate.nullable(),
 	estimate_time: z.string().nullable(),
 	difficulty: z.number().nullable(),
 	objectives: z.array(z.string()).nullable(),
@@ -15,8 +16,8 @@ const intraProjectSessionSchema = z.looseObject({
 	project_id: z.number(),
 	campus_id: z.number().nullable(),
 	cursus_id: z.number().nullable(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	max_people: z.number().nullable(),
 	is_subscriptable: z.boolean().nullable(),
 	scales: z.array(
@@ -59,15 +60,15 @@ export const intraProjectSchema = z.looseObject({
 		}),
 	),
 	attachments: z.array(z.unknown()),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	exam: z.boolean(),
 	git_id: z.number().nullable(),
 	repository: z.string().nullable(),
 	cursus: z.array(
 		z.looseObject({
 			id: z.number(),
-			created_at: z.coerce.date(),
+			created_at: intraDate,
 			name: z.string(),
 			slug: z.string(),
 			kind: z.string(),

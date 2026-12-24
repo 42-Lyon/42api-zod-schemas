@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 
 export const intraScoreSchema = z.looseObject({
 	id: z.number(),
@@ -9,8 +10,8 @@ export const intraScoreSchema = z.looseObject({
 	calculation_id: z.number().nullable(),
 	value: z.number(),
 	reason: z.string(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 });
 
 export type IntraScore = z.infer<typeof intraScoreSchema>;

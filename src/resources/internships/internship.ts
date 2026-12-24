@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 import { intraUserSchema } from "../users/users.js";
 
 const stateSchema = z.enum(["generated", "invalidated", "need_validation", "uploaded"]);
@@ -35,15 +36,15 @@ export const intraInternshipSchema = z.looseObject({
 	internship_country: z.string(),
 	contract_type: z.string(),
 	subject: z.string(),
-	start_at: z.coerce.date(),
-	end_at: z.coerce.date(),
+	start_at: intraDate,
+	end_at: intraDate,
 	duration: z.number(),
 	nb_days: z.number(),
 	nb_hours: z.number(),
 	movement: z.string().nullable(),
 	salary: z.number(),
 	currency: z.string(),
-	breach_at: z.coerce.date().nullable(),
+	breach_at: intraDate.nullable(),
 	convention: z.looseObject({
 		convention: z.looseObject({
 			url: z.string().nullable(),

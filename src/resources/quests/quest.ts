@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 import { innerCampus } from "../campus/lib/inner.js";
 
 export const intraQuestBaseSchema = z.looseObject({
@@ -10,8 +11,8 @@ export const intraQuestBaseSchema = z.looseObject({
 	description: z.string(),
 	cursus_id: z.number(),
 	campus_id: z.number().nullable(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	grade_id: z.number().nullable(),
 	position: z.number(),
 	guild_size: z.unknown().optional(),
@@ -26,8 +27,8 @@ export const intraQuestSchema = intraQuestBaseSchema.extend({
 		.looseObject({
 			id: z.number(),
 			name: z.string(),
-			created_at: z.coerce.date(),
-			updated_at: z.coerce.date(),
+			created_at: intraDate,
+			updated_at: intraDate,
 			cursus_id: z.number(),
 			is_primary: z.boolean().nullable(),
 			position: z.number(),
@@ -36,7 +37,7 @@ export const intraQuestSchema = intraQuestBaseSchema.extend({
 		.nullable(),
 	cursus: z.looseObject({
 		id: z.number(),
-		created_at: z.coerce.date(),
+		created_at: intraDate,
 		name: z.string(),
 		slug: z.string(),
 		kind: z.string(),

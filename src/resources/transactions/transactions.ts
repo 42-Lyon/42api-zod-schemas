@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 
 export const intraTransactionSchema = z.looseObject({
 	id: z.number(),
@@ -17,14 +18,14 @@ export const intraTransactionSchema = z.looseObject({
 			z.looseObject({
 				id: z.number(),
 				name: z.string(),
-				created_at: z.coerce.date(),
-				updated_at: z.coerce.date(),
+				created_at: intraDate,
+				updated_at: intraDate,
 				option_values: z.array(
 					z.looseObject({
 						id: z.number(),
 						value: z.string(),
-						created_at: z.coerce.date(),
-						updated_at: z.coerce.date(),
+						created_at: intraDate,
+						updated_at: intraDate,
 					}),
 				),
 			}),

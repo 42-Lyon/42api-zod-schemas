@@ -1,10 +1,11 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 import { intraGenderSchema } from "./lib/enums.js";
 
 export const intraUserCandidaturesSchema = z.looseObject({
 	id: z.number(),
 	user_id: z.number(),
-	birth_date: z.coerce.date().nullable(),
+	birth_date: intraDate.nullable(),
 	gender: intraGenderSchema.nullable(),
 	zip_code: z.string().nullable(),
 	country: z.string().nullable(),
@@ -24,10 +25,10 @@ export const intraUserCandidaturesSchema = z.looseObject({
 	max_level_logic: z.number().nullable(),
 	other_information: z.string().nullable(),
 	language: z.string().nullable(),
-	meeting_date: z.coerce.date().nullable(),
-	piscine_date: z.coerce.date().nullable(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	meeting_date: intraDate.nullable(),
+	piscine_date: intraDate.nullable(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	phone: z.string().nullable(),
 	email: z.string(),
 	pin: z.string().nullable(),

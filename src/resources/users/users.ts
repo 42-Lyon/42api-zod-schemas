@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 import { innerCampus } from "../campus/lib/inner.js";
 import { intraCursusKindSchema } from "../cursus/enums/kind.js";
 
@@ -33,19 +34,19 @@ export const intraUserSchema = z.looseObject({
 	pool_year: z.string().nullable(),
 	location: z.string().nullable(),
 	wallet: z.number(),
-	anonymize_date: z.coerce.date().nullable(),
-	data_erasure_date: z.coerce.date().nullable(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
-	alumnized_at: z.coerce.date().nullable(),
+	anonymize_date: intraDate.nullable(),
+	data_erasure_date: intraDate.nullable(),
+	created_at: intraDate,
+	updated_at: intraDate,
+	alumnized_at: intraDate.nullable(),
 	"alumni?": z.boolean(),
 	"active?": z.boolean(),
 });
 
 const intraUserCursusUserSchema = z.looseObject({
 	id: z.number(),
-	begin_at: z.coerce.date(),
-	end_at: z.coerce.date().nullable(),
+	begin_at: intraDate,
+	end_at: intraDate.nullable(),
 	grade: z.string().nullable(),
 	level: z.number(),
 	skills: z.array(
@@ -57,13 +58,13 @@ const intraUserCursusUserSchema = z.looseObject({
 	),
 	cursus_id: z.number(),
 	has_coalition: z.boolean(),
-	blackholed_at: z.coerce.date().nullable(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	blackholed_at: intraDate.nullable(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	user: intraUserSchema,
 	cursus: z.looseObject({
 		id: z.number(),
-		created_at: z.coerce.date(),
+		created_at: intraDate,
 		name: z.string(),
 		slug: z.string(),
 		kind: intraCursusKindSchema,
@@ -84,11 +85,11 @@ const intraUserProjectsUserSchema = z.looseObject({
 		parent_id: z.number().nullable(),
 	}),
 	cursus_ids: z.array(z.number()),
-	marked_at: z.coerce.date(),
+	marked_at: intraDate.nullable(),
 	marked: z.boolean(),
-	retriable_at: z.coerce.date(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	retriable_at: intraDate.nullable(),
+	created_at: intraDate,
+	updated_at: intraDate,
 });
 
 const intraUserLanguageUserSchema = z.looseObject({
@@ -96,7 +97,7 @@ const intraUserLanguageUserSchema = z.looseObject({
 	language_id: z.number(),
 	user_id: z.number(),
 	position: z.number(),
-	created_at: z.coerce.date(),
+	created_at: intraDate,
 });
 
 const intraUserAchievementSchema = z.looseObject({
@@ -116,8 +117,8 @@ const intraUserCampusUserSchema = z.looseObject({
 	user_id: z.number(),
 	campus_id: z.number(),
 	is_primary: z.boolean(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 });
 
 const intraUserGroupSchema = z.looseObject({
@@ -135,8 +136,8 @@ const intraUserTitleUserSchema = z.looseObject({
 	user_id: z.number(),
 	title_id: z.number(),
 	selected: z.boolean(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 });
 
 const intraUserPartnershipSchema = z.looseObject({
@@ -152,8 +153,8 @@ const intraUserPartnershipSchema = z.looseObject({
 			partnership_id: z.number(),
 			skill_id: z.number(),
 			value: z.number(),
-			created_at: z.coerce.date(),
-			updated_at: z.coerce.date(),
+			created_at: intraDate,
+			updated_at: intraDate,
 		}),
 	),
 });
@@ -163,8 +164,8 @@ const intraUserPatronageSchema = z.looseObject({
 	user_id: z.number(),
 	godfather_id: z.number(),
 	ongoing: z.boolean(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 });
 
 const intraUserExpertiseUserSchema = z.looseObject({
@@ -173,7 +174,7 @@ const intraUserExpertiseUserSchema = z.looseObject({
 	interested: z.boolean(),
 	value: z.number(),
 	contact_me: z.boolean(),
-	created_at: z.coerce.date(),
+	created_at: intraDate,
 	user_id: z.number(),
 });
 

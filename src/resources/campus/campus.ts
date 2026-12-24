@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 
 export const intraCampusSchema = z.looseObject({
 	id: z.number(),
@@ -27,8 +28,8 @@ export const intraCampusSchema = z.looseObject({
 			id: z.number(),
 			url: z.string(),
 			description: z.string(),
-			created_at: z.coerce.date(),
-			updated_at: z.coerce.date(),
+			created_at: intraDate,
+			updated_at: intraDate,
 		})
 		.nullable(),
 });

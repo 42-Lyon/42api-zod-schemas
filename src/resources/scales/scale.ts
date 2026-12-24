@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 import { innerFlag } from "../flags/lib/inner.js";
 
 export const intraScaleSchema = z.looseObject({
@@ -10,7 +11,7 @@ export const intraScaleSchema = z.looseObject({
 	introduction_md: z.string(),
 	disclaimer_md: z.string().nullable(),
 	guidelines_md: z.string(),
-	created_at: z.coerce.date(),
+	created_at: intraDate,
 	correction_number: z.number(),
 	duration: z.number(),
 	manual_subscription: z.boolean(),
@@ -19,8 +20,8 @@ export const intraScaleSchema = z.looseObject({
 			id: z.number(),
 			name: z.string(),
 			identifier: z.string(),
-			created_at: z.coerce.date(),
-			updated_at: z.coerce.date(),
+			created_at: intraDate,
+			updated_at: intraDate,
 		}),
 	),
 	flags: z.array(innerFlag),
@@ -43,13 +44,13 @@ export const intraScaleSchema = z.looseObject({
 							question_id: z.number(),
 							skill_id: z.number(),
 							percentage: z.number(),
-							created_at: z.coerce.date(),
-							updated_at: z.coerce.date(),
+							created_at: intraDate,
+							updated_at: intraDate,
 						}),
 					),
 					position: z.number().nullable(),
-					created_at: z.coerce.date(),
-					updated_at: z.coerce.date(),
+					created_at: intraDate,
+					updated_at: intraDate,
 				}),
 			),
 		}),

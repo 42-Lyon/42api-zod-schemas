@@ -1,11 +1,12 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 import { intraUserSchema } from "../users/users.js";
 import { intraCursusKindSchema } from "./enums/kind.js";
 
 export const intraCursusUserSchema = z.looseObject({
 	id: z.number(),
-	begin_at: z.coerce.date(),
-	end_at: z.coerce.date().nullable(),
+	begin_at: intraDate,
+	end_at: intraDate.nullable(),
 	grade: z.string().nullable(),
 	level: z.number(),
 	skills: z.array(
@@ -17,13 +18,13 @@ export const intraCursusUserSchema = z.looseObject({
 	),
 	cursus_id: z.number(),
 	has_coalition: z.boolean(),
-	blackholed_at: z.coerce.date().nullable(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	blackholed_at: intraDate.nullable(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	user: intraUserSchema,
 	cursus: z.looseObject({
 		id: z.number(),
-		created_at: z.coerce.date(),
+		created_at: intraDate,
 		name: z.string(),
 		slug: z.string(),
 		kind: intraCursusKindSchema,

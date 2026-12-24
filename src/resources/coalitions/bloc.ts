@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraDate } from "../../lib/date.js";
 import { intraCoalitionSchema } from "./coalition.js";
 
 export const intraBlocSchema = z.looseObject({
@@ -6,8 +7,8 @@ export const intraBlocSchema = z.looseObject({
 	campus_id: z.number(),
 	cursus_id: z.number(),
 	squad_size: z.number().nullable(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	coalitions: z.array(intraCoalitionSchema),
 });
 
