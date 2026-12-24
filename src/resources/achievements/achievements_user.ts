@@ -1,7 +1,7 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
 
-export const intraAchievementsUserSchema = z.looseObject({
+export const intraAchievementsUserSchema = z.object({
 	id: z.number(),
 	achievement_id: z.number(),
 	user_id: z.number(),

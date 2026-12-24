@@ -1,7 +1,7 @@
 import z from "zod";
 import { intraDate } from "../../../lib/date.js";
 
-export const languageBase = z.looseObject({
+export const languageBase = z.object({
 	id: z.number(),
 	name: z.string(),
 	identifier: z.string(),

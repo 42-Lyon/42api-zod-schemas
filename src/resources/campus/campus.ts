@@ -7,7 +7,7 @@ export const intraCampusSchema = campusBase.extend({
 	// /v2/campus returns the language without its timestamps
 	language: languageBase.pick({ id: true, name: true, identifier: true }),
 	endpoint: z
-		.looseObject({
+		.object({
 			id: z.number(),
 			url: z.string(),
 			description: z.string(),

@@ -9,7 +9,7 @@ export const intraScaleTeamSchema = scaleTeamBase.extend({
 	scale: scaleBase,
 	team: teamBase,
 	feedbacks: z.array(
-		z.looseObject({
+		z.object({
 			id: z.number(),
 			user: microUser,
 			feedbackable_type: z.string(),

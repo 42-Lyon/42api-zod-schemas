@@ -3,7 +3,7 @@ import { intraDate } from "../../lib/date.js";
 import { intraUserSchema } from "../users/user.js";
 import { questBase } from "./lib/questBase.js";
 
-export const intraQuestsUserSchema = z.looseObject({
+export const intraQuestsUserSchema = z.object({
 	id: z.number(),
 	end_at: intraDate.nullable(),
 	quest_id: z.number(),

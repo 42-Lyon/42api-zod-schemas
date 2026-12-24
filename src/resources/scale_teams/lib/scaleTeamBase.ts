@@ -4,7 +4,7 @@ import { flagBase } from "../../flags/lib/flagBase.js";
 import { microUser } from "../../users/lib/microUser.js";
 import { questionWithAnswer } from "./questionWithAnswer.js";
 
-export const scaleTeamBase = z.looseObject({
+export const scaleTeamBase = z.object({
 	id: z.number(),
 	scale_id: z.number(),
 	comment: z.string().nullable(),

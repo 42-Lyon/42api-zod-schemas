@@ -2,7 +2,7 @@ import z from "zod";
 import { intraDate } from "../../lib/date.js";
 import { intraAmendmentKindSchema, intraAmendmentOriginSchema } from "./lib/enums.js";
 
-export const intraAmendmentSchema = z.looseObject({
+export const intraAmendmentSchema = z.object({
 	id: z.number(),
 	internship_id: z.number(),
 	kind: intraAmendmentKindSchema,

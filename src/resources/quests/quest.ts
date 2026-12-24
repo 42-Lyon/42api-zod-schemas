@@ -6,7 +6,7 @@ import { questBase } from "./lib/questBase.js";
 
 export const intraQuestSchema = questBase.extend({
 	grade: z
-		.looseObject({
+		.object({
 			id: z.number(),
 			name: z.string(),
 			created_at: intraDate,

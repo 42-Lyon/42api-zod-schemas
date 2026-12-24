@@ -3,7 +3,7 @@ import { intraDate } from "../../../lib/date.js";
 import { flagBase } from "../../flags/lib/flagBase.js";
 import { languageBase } from "../../languages/lib/languageBase.js";
 
-export const scaleBase = z.looseObject({
+export const scaleBase = z.object({
 	id: z.number(),
 	evaluation_id: z.number(),
 	name: z.string(),

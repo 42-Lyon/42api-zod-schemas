@@ -4,7 +4,7 @@ import { eventBase } from "./lib/eventBase.js";
 
 export const intraEventSchema = eventBase.extend({
 	themes: z.array(
-		z.looseObject({
+		z.object({
 			id: z.number(),
 			name: z.string(),
 			created_at: intraDate,

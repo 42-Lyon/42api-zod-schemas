@@ -1,7 +1,7 @@
 import z from "zod";
 import { intraDate } from "../../../lib/date.js";
 
-export const teamUploadBase = z.looseObject({
+export const teamUploadBase = z.object({
 	id: z.number(),
 	final_mark: z.number().nullable(),
 	comment: z.string(),

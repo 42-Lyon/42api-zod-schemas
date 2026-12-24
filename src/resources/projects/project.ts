@@ -4,7 +4,7 @@ import { campusBase } from "../campus/lib/campusBase.js";
 import { cursusBase } from "../cursus/lib/cursusBase.js";
 import { intraProjectSessionTeamBehaviourSchema } from "./lib/enums.js";
 
-const intraProjectSessionSchema = z.looseObject({
+const intraProjectSessionSchema = z.object({
 	id: z.number(),
 	solo: z.boolean().nullable(),
 	begin_at: intraDate.nullable(),
@@ -23,14 +23,14 @@ const intraProjectSessionSchema = z.looseObject({
 	max_people: z.number().nullable(),
 	is_subscriptable: z.boolean().nullable(),
 	scales: z.array(
-		z.looseObject({
+		z.object({
 			id: z.number(),
 			correction_number: z.number(),
 			is_primary: z.boolean(),
 		}),
 	),
 	uploads: z.array(
-		z.looseObject({
+		z.object({
 			id: z.number(),
 			name: z.string(),
 		}),
@@ -40,14 +40,14 @@ const intraProjectSessionSchema = z.looseObject({
 	minimum_mark: z.number(),
 });
 
-const intraProjectReferenceSchema = z.looseObject({
+const intraProjectReferenceSchema = z.object({
 	id: z.number(),
 	name: z.string(),
 	slug: z.string(),
 	url: z.httpUrl(),
 });
 
-export const intraProjectSchema = z.looseObject({
+export const intraProjectSchema = z.object({
 	id: z.number(),
 	name: z.string(),
 	slug: z.string(),

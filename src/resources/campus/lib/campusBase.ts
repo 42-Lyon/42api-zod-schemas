@@ -1,7 +1,7 @@
 import z from "zod";
 import { languageBase } from "../../languages/lib/languageBase.js";
 
-export const campusBase = z.looseObject({
+export const campusBase = z.object({
 	id: z.number(),
 	name: z.string(),
 	time_zone: z.string(),

@@ -2,7 +2,7 @@ import z from "zod";
 import { intraDate } from "../../../lib/date.js";
 import { intraQuestKindSchema } from "./enums.js";
 
-export const questBase = z.looseObject({
+export const questBase = z.object({
 	id: z.number(),
 	name: z.string(),
 	slug: z.string(),

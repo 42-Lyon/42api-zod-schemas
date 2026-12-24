@@ -1,7 +1,7 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
 
-export const intraCoalitionsUserSchema = z.looseObject({
+export const intraCoalitionsUserSchema = z.object({
 	id: z.number(),
 	coalition_id: z.number(),
 	user_id: z.number(),

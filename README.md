@@ -39,7 +39,7 @@ What parsing gives you:
 
 - **Dates** are parsed into `Date` objects. Fields the API can return as `null` are typed `Date | null`.
 - **Enums**: fields with a fixed set of values are typed as a union of those values. An unknown value fails the parse: if the API adds one, please open an issue.
-- **Unknown fields are kept**: every object schema is loose, so fields a schema does not list stay in the result, untyped.
+- **Only declared fields are kept**: like any `z.object`, fields a schema does not list are dropped from the result. To keep one, `.extend()` the schema with it.
 
 ### Enums
 
@@ -117,7 +117,7 @@ Everything is exported from the package root. Each enum `IntraX` below is export
 
 **New enums.** These fields were typed `string` and are now enums: quest `kind`, team `status`, project session `team_behaviour`, scale question `kind` and `rating`, scale `evaluation.kind`, cursus `kind` in projects and quests, and achievement `tier` and `kind` and projects_user `status` in the full user.
 
-**Events keep unknown fields**, like every other schema, instead of stripping them.
+**Undeclared fields are dropped.** 1.x schemas were loose: fields they did not declare stayed in the result, untyped, and every inferred type allowed any key. 2.0 schemas are plain `z.object`s: those fields are removed and the types only have the declared keys. To keep a field, `.extend()` the schema with it.
 
 **Stricter URLs:** team `url` and team users `url` must be http(s) URLs, and the full user's `achievements[].users_url` must be a URL.
 
@@ -129,7 +129,7 @@ Everything is exported from the package root. Each enum `IntraX` below is export
 - Files, schemas and types are named after the API model, in the singular: `ProjectsUser` gives `projects_user.ts`, `intraProjectsUserSchema` and `IntraProjectsUser`.
 - Enums go in `lib/enums.ts`, as `intra<Model><Field>Schema` plus an `Intra<Model><Field>` const and type, all exported from `src/index.ts`.
 - Shapes shared between schemas go in `lib/<model>Base.ts` and are not exported.
-- Objects use `z.looseObject`, and dates use `intraDate` from `src/lib/date.ts` (with `.nullable()` where the API can return `null`), never `z.coerce.date()`, which turns `null` into 1970-01-01.
+- Objects use `z.object`, and dates use `intraDate` from `src/lib/date.ts` (with `.nullable()` where the API can return `null`), never `z.coerce.date()`, which turns `null` into 1970-01-01.
 
 ### Development
 

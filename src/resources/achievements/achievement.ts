@@ -6,7 +6,7 @@ export const intraAchievementSchema = achievementBase.extend({
 	achievements: z.array(z.string()),
 	parent: achievementBase.nullable(),
 	title: z
-		.looseObject({
+		.object({
 			id: z.number(),
 			name: z.string(),
 		})

@@ -3,7 +3,7 @@ import { intraDate } from "../../lib/date.js";
 import { teamUploadBase } from "./lib/teamUploadBase.js";
 
 export const intraTeamsUploadSchema = teamUploadBase.extend({
-	upload: z.looseObject({
+	upload: z.object({
 		id: z.number(),
 		evaluation_id: z.number(),
 		name: z.string(),

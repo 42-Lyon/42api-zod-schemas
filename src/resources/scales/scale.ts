@@ -9,19 +9,19 @@ import { scaleBase } from "./lib/scaleBase.js";
 
 export const intraScaleSchema = scaleBase.extend({
 	sections: z.array(
-		z.looseObject({
+		z.object({
 			id: z.number(),
 			name: z.string(),
 			description: z.string(),
 			questions: z.array(
-				z.looseObject({
+				z.object({
 					id: z.number(),
 					name: z.string(),
 					guidelines: z.string(),
 					rating: intraScaleQuestionRatingSchema,
 					kind: intraScaleQuestionKindSchema,
 					questions_skills: z.array(
-						z.looseObject({
+						z.object({
 							id: z.number(),
 							question_id: z.number(),
 							skill_id: z.number(),
@@ -38,7 +38,7 @@ export const intraScaleSchema = scaleBase.extend({
 		}),
 	),
 	evaluation: z
-		.looseObject({
+		.object({
 			id: z.number(),
 			kind: intraScaleEvaluationKindSchema,
 		})

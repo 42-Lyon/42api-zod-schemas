@@ -3,7 +3,7 @@ import { intraDate } from "../../../lib/date.js";
 import { microUser } from "../../users/lib/microUser.js";
 import { intraCloseKindSchema, intraCloseStateSchema } from "./enums.js";
 
-export const closeBase = z.looseObject({
+export const closeBase = z.object({
 	id: z.number(),
 	reason: z.string(),
 	state: intraCloseStateSchema,

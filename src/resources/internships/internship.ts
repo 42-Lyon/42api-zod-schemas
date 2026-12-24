@@ -3,7 +3,7 @@ import { intraDate } from "../../lib/date.js";
 import { intraUserSchema } from "../users/user.js";
 import { intraInternshipStateSchema } from "./lib/enums.js";
 
-export const intraInternshipSchema = z.looseObject({
+export const intraInternshipSchema = z.object({
 	id: z.number(),
 	administration_id: z.number(),
 	offer_id: z.number().nullable(),
@@ -44,8 +44,8 @@ export const intraInternshipSchema = z.looseObject({
 	salary: z.number(),
 	currency: z.string(),
 	breach_at: intraDate.nullable(),
-	convention: z.looseObject({
-		convention: z.looseObject({
+	convention: z.object({
+		convention: z.object({
 			url: z.string().nullable(),
 		}),
 	}),

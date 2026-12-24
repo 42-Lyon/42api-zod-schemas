@@ -2,14 +2,14 @@ import z from "zod";
 import { intraDate } from "../../../lib/date.js";
 import { cursusBase } from "./cursusBase.js";
 
-export const cursusUserBase = z.looseObject({
+export const cursusUserBase = z.object({
 	id: z.number(),
 	begin_at: intraDate,
 	end_at: intraDate.nullable(),
 	grade: z.string().nullable(),
 	level: z.number(),
 	skills: z.array(
-		z.looseObject({
+		z.object({
 			id: z.number(),
 			name: z.string(),
 			level: z.number(),

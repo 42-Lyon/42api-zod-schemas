@@ -3,7 +3,7 @@ import { intraDate } from "../../lib/date.js";
 import { teamBase } from "./lib/teamBase.js";
 import { intraUserSchema } from "../users/user.js";
 
-export const intraTeamsUserSchema = z.looseObject({
+export const intraTeamsUserSchema = z.object({
 	id: z.number(),
 	team_id: z.number(),
 	user_id: z.number(),

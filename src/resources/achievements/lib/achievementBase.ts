@@ -1,7 +1,7 @@
 import z from "zod";
 import { intraAchievementKindSchema, intraAchievementTierSchema } from "./enums.js";
 
-export const achievementBase = z.looseObject({
+export const achievementBase = z.object({
 	id: z.number(),
 	name: z.string(),
 	description: z.string(),

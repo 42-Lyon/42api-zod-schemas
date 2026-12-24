@@ -2,14 +2,14 @@ import z from "zod";
 import { intraDate } from "../../../lib/date.js";
 import { intraProjectsUserStatusSchema } from "./enums.js";
 
-export const projectsUserBase = z.looseObject({
+export const projectsUserBase = z.object({
 	id: z.number(),
 	occurrence: z.number(),
 	final_mark: z.number().nullable(),
 	status: intraProjectsUserStatusSchema,
 	"validated?": z.boolean().nullable(),
 	current_team_id: z.number().nullable(),
-	project: z.looseObject({
+	project: z.object({
 		id: z.number(),
 		name: z.string(),
 		slug: z.string(),

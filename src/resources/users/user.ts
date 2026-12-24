@@ -6,9 +6,9 @@ import { cursusUserBase } from "../cursus/lib/cursusUserBase.js";
 import { projectsUserBase } from "../projects/lib/projectsUserBase.js";
 import { intraUserKindSchema } from "./lib/enums.js";
 
-export const intraUserImageSchema = z.looseObject({
+export const intraUserImageSchema = z.object({
 	link: z.string().nullable(),
-	versions: z.looseObject({
+	versions: z.object({
 		large: z.string().nullable(),
 		medium: z.string().nullable(),
 		small: z.string().nullable(),
@@ -16,7 +16,7 @@ export const intraUserImageSchema = z.looseObject({
 	}),
 });
 
-export const intraUserSchema = z.looseObject({
+export const intraUserSchema = z.object({
 	id: z.number(),
 	email: z.string(),
 	login: z.string(),
@@ -44,7 +44,7 @@ export const intraUserSchema = z.looseObject({
 	"active?": z.boolean(),
 });
 
-const intraUserLanguageUserSchema = z.looseObject({
+const intraUserLanguageUserSchema = z.object({
 	id: z.number(),
 	language_id: z.number(),
 	user_id: z.number(),
@@ -52,7 +52,7 @@ const intraUserLanguageUserSchema = z.looseObject({
 	created_at: intraDate,
 });
 
-const intraUserCampusUserSchema = z.looseObject({
+const intraUserCampusUserSchema = z.object({
 	id: z.number(),
 	user_id: z.number(),
 	campus_id: z.number(),
@@ -61,17 +61,17 @@ const intraUserCampusUserSchema = z.looseObject({
 	updated_at: intraDate,
 });
 
-const intraUserGroupSchema = z.looseObject({
+const intraUserGroupSchema = z.object({
 	id: z.number(),
 	name: z.string(),
 });
 
-const intraUserTitleSchema = z.looseObject({
+const intraUserTitleSchema = z.object({
 	id: z.number(),
 	name: z.string(),
 });
 
-const intraUserTitleUserSchema = z.looseObject({
+const intraUserTitleUserSchema = z.object({
 	id: z.number(),
 	user_id: z.number(),
 	title_id: z.number(),
@@ -80,7 +80,7 @@ const intraUserTitleUserSchema = z.looseObject({
 	updated_at: intraDate,
 });
 
-const intraUserPartnershipSchema = z.looseObject({
+const intraUserPartnershipSchema = z.object({
 	id: z.number(),
 	name: z.string(),
 	slug: z.string(),
@@ -88,7 +88,7 @@ const intraUserPartnershipSchema = z.looseObject({
 	url: z.string(),
 	partnerships_users_url: z.string(),
 	partnerships_skills: z.array(
-		z.looseObject({
+		z.object({
 			id: z.number(),
 			partnership_id: z.number(),
 			skill_id: z.number(),
@@ -99,7 +99,7 @@ const intraUserPartnershipSchema = z.looseObject({
 	),
 });
 
-const intraUserPatronageSchema = z.looseObject({
+const intraUserPatronageSchema = z.object({
 	id: z.number(),
 	user_id: z.number(),
 	godfather_id: z.number(),
@@ -108,7 +108,7 @@ const intraUserPatronageSchema = z.looseObject({
 	updated_at: intraDate,
 });
 
-const intraUserExpertiseUserSchema = z.looseObject({
+const intraUserExpertiseUserSchema = z.object({
 	id: z.number(),
 	expertise_id: z.number(),
 	interested: z.boolean(),
@@ -118,7 +118,7 @@ const intraUserExpertiseUserSchema = z.looseObject({
 	user_id: z.number(),
 });
 
-const intraUserRoleSchema = z.looseObject({
+const intraUserRoleSchema = z.object({
 	id: z.number(),
 	name: z.string(),
 });

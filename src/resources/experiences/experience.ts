@@ -1,10 +1,10 @@
 import z from "zod";
 
-export const intraExperienceSchema = z.looseObject({
+export const intraExperienceSchema = z.object({
 	id: z.number(),
 	cursus_id: z.number(),
-	experiancable: z.looseObject({
-		project: z.looseObject({
+	experiancable: z.object({
+		project: z.object({
 			id: z.number(),
 			slug: z.string(),
 		}),

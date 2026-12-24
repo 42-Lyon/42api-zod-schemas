@@ -2,7 +2,7 @@ import z from "zod";
 import { intraTeamStatusSchema } from "./enums.js";
 import { intraDate } from "../../../lib/date.js";
 
-export const teamBase = z.looseObject({
+export const teamBase = z.object({
 	id: z.number(),
 	name: z.string(),
 	url: z.httpUrl(),
@@ -13,7 +13,7 @@ export const teamBase = z.looseObject({
 	status: intraTeamStatusSchema,
 	terminating_at: intraDate.nullable(),
 	users: z.array(
-		z.looseObject({
+		z.object({
 			id: z.number(),
 			login: z.string(),
 			url: z.httpUrl(),
