@@ -1,7 +1,7 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-import { intraUserSchema } from "../users/users.js";
-import { intraCursusKindSchema } from "./enums/kind.js";
+import { intraUserSchema } from "../users/user.js";
+import { intraCursusKindSchema } from "./lib/enums.js";
 
 export const intraCursusUserSchema = z.looseObject({
 	id: z.number(),

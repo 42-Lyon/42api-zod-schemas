@@ -1,4 +1,4 @@
-import { intraTeamsUploadSchema } from "../../src/resources/teams/teams_upload.js";
+import { intraTeamsUploadSchema } from "../../src/index.js";
 import { testSchemaWithFixtures } from "../lib/test-schema.js";
 
 testSchemaWithFixtures({

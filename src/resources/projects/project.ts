@@ -1,6 +1,6 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-import { innerCampus } from "../campus/lib/inner.js";
+import { campusBase } from "../campus/lib/campusBase.js";
 
 const intraProjectSessionSchema = z.looseObject({
 	id: z.number(),
@@ -74,7 +74,7 @@ export const intraProjectSchema = z.looseObject({
 			kind: z.string(),
 		}),
 	),
-	campus: z.array(innerCampus),
+	campus: z.array(campusBase),
 	videos: z.array(z.unknown()),
 	project_sessions: z.array(intraProjectSessionSchema),
 });

@@ -1,4 +1,4 @@
-import { intraProjectSchema } from "../../src/resources/projects/project.js";
+import { intraProjectSchema } from "../../src/index.js";
 import { testSchemaWithFixtures } from "../lib/test-schema.js";
 
 testSchemaWithFixtures({

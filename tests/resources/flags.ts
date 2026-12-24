@@ -1,4 +1,4 @@
-import { intraFlagSchema } from "../../src";
+import { intraFlagSchema } from "../../src/index.js";
 import { testSchemaWithFixtures } from "../lib/test-schema.js";
 
 testSchemaWithFixtures({

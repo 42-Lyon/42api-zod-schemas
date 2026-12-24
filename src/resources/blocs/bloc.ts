@@ -1,6 +1,6 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-import { intraCoalitionSchema } from "./coalition.js";
+import { intraCoalitionSchema } from "../coalitions/coalition.js";
 
 export const intraBlocSchema = z.looseObject({
 	id: z.number(),

@@ -1,6 +1,6 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-import { innerFlag } from "../flags/lib/inner.js";
+import { flagBase } from "../flags/lib/flagBase.js";
 
 export const intraScaleSchema = z.looseObject({
 	id: z.number(),
@@ -24,7 +24,7 @@ export const intraScaleSchema = z.looseObject({
 			updated_at: intraDate,
 		}),
 	),
-	flags: z.array(innerFlag),
+	flags: z.array(flagBase),
 	free: z.boolean().nullable(),
 	sections: z.array(
 		z.looseObject({

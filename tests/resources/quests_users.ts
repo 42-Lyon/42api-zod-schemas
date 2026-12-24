@@ -1,4 +1,4 @@
-import { intraQuestsUserSchema } from "../../src/resources/quests/quests_users.js";
+import { intraQuestsUserSchema } from "../../src/index.js";
 import { testSchemaWithFixtures } from "../lib/test-schema.js";
 
 testSchemaWithFixtures({

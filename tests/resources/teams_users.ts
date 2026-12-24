@@ -1,4 +1,4 @@
-import { intraTeamsUserSchema } from "../../src/resources/teams/teams_user.js";
+import { intraTeamsUserSchema } from "../../src/index.js";
 import { testSchemaWithFixtures } from "../lib/test-schema.js";
 
 testSchemaWithFixtures({

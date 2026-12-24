@@ -1,7 +1,7 @@
 import z from "zod";
 import { intraDate } from "../../../lib/date.js";
 
-export const innerCampus = z.looseObject({
+export const campusBase = z.looseObject({
 	id: z.number(),
 	name: z.string(),
 	time_zone: z.string(),

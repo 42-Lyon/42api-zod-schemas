@@ -1,6 +1,6 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-import { intraUserSchema } from "../users/users.js";
+import { intraUserSchema } from "../users/user.js";
 
 const stateSchema = z.enum(["generated", "invalidated", "need_validation", "uploaded"]);
 

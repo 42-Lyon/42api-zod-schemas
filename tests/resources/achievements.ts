@@ -1,4 +1,4 @@
-import { intraAchievementSchema } from "../../src/resources/achievements/achievements.js";
+import { intraAchievementSchema } from "../../src/index.js";
 import { testSchemaWithFixtures } from "../lib/test-schema.js";
 
 testSchemaWithFixtures({

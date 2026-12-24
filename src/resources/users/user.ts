@@ -1,7 +1,7 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-import { innerCampus } from "../campus/lib/inner.js";
-import { intraCursusKindSchema } from "../cursus/enums/kind.js";
+import { campusBase } from "../campus/lib/campusBase.js";
+import { intraCursusKindSchema } from "../cursus/lib/enums.js";
 
 export const intraUserKindSchema = z.enum(["external", "student", "admin"]);
 
@@ -196,7 +196,7 @@ export const intraFullUserSchema = intraUserSchema.extend({
 	patroning: z.array(intraUserPatronageSchema),
 	expertises_users: z.array(intraUserExpertiseUserSchema),
 	roles: z.array(intraUserRoleSchema),
-	campus: z.array(innerCampus),
+	campus: z.array(campusBase),
 	campus_users: z.array(intraUserCampusUserSchema),
 });
 

@@ -1,4 +1,4 @@
-import { scaleTeamSchema } from "../../src/resources/scales/scale_team.js";
+import { scaleTeamSchema } from "../../src/index.js";
 import { testSchemaWithFixtures } from "../lib/test-schema.js";
 
 testSchemaWithFixtures({
@@ -10,7 +10,7 @@ testSchemaWithFixtures({
 
 testSchemaWithFixtures({
 	schema: scaleTeamSchema,
-	fixtureName: "future_scales",
+	fixtureName: "scale_teams_future",
 	resourceName: "scale_team",
 	getItemLabel: (item) => `id: ${item.id}`,
 });

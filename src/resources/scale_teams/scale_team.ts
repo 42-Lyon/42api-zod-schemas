@@ -1,8 +1,8 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-import { microUser } from "../users/lib/micro.js";
-import { questionWithAnswer } from "../teams/lib/questionsWithAnswers.js";
-import { innerFlag } from "../flags/lib/inner.js";
+import { microUser } from "../users/lib/microUser.js";
+import { questionWithAnswer } from "./lib/questionWithAnswer.js";
+import { flagBase } from "../flags/lib/flagBase.js";
 import { teamBase } from "../teams/lib/teamBase.js";
 
 export const scaleTeamScaleSchema = z.looseObject({
@@ -27,7 +27,7 @@ export const scaleTeamScaleSchema = z.looseObject({
 			updated_at: intraDate,
 		}),
 	),
-	flags: z.array(innerFlag),
+	flags: z.array(flagBase),
 	free: z.boolean().nullable(),
 });
 
@@ -39,7 +39,7 @@ export const scaleTeamSchema = z.looseObject({
 	updated_at: intraDate,
 	feedback: z.string().nullable(),
 	final_mark: z.number().nullable(),
-	flag: innerFlag,
+	flag: flagBase,
 	begin_at: intraDate.nullable(),
 	correcteds: z.array(microUser),
 	corrector: microUser.partial(),

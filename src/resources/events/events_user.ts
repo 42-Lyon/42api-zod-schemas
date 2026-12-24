@@ -1,5 +1,5 @@
 import z from "zod";
-import { intraUserSchema } from "../users/users.js";
+import { intraUserSchema } from "../users/user.js";
 import { eventBase } from "./lib/eventBase.js";
 
 export const intraEventsUserSchema = z.object({

@@ -1,6 +1,6 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-import { intraUserSchema } from "../users/users.js";
+import { intraUserSchema } from "../users/user.js";
 import { intraQuestBaseSchema } from "./quest.js";
 
 export const intraQuestsUserSchema = z.looseObject({

@@ -1,8 +1,8 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-import { microUser } from "../users/lib/micro.js";
-import { questionWithAnswer } from "./lib/questionsWithAnswers.js";
-import { innerFlag } from "../flags/lib/inner.js";
+import { microUser } from "../users/lib/microUser.js";
+import { questionWithAnswer } from "../scale_teams/lib/questionWithAnswer.js";
+import { flagBase } from "../flags/lib/flagBase.js";
 import { teamBase } from "./lib/teamBase.js";
 import { teamUploadBase } from "./lib/teamUploadBase.js";
 
@@ -16,7 +16,7 @@ export const intraTeamSchema = teamBase.extend({
 			updated_at: intraDate,
 			feedback: z.string().nullable(),
 			final_mark: z.number().nullable(),
-			flag: innerFlag,
+			flag: flagBase,
 			begin_at: intraDate.nullable(),
 			correcteds: z.array(microUser),
 			corrector: microUser.partial(),

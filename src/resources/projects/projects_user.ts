@@ -1,6 +1,6 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-import { intraUserSchema } from "../users/users.js";
+import { intraUserSchema } from "../users/user.js";
 
 export const intraProjectsUserStatusSchema = z.enum([
 	"creating_group",

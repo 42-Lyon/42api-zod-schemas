@@ -1,6 +1,6 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-import { innerCampus } from "../campus/lib/inner.js";
+import { campusBase } from "../campus/lib/campusBase.js";
 
 export const intraQuestBaseSchema = z.looseObject({
 	id: z.number(),
@@ -42,7 +42,7 @@ export const intraQuestSchema = intraQuestBaseSchema.extend({
 		slug: z.string(),
 		kind: z.string(),
 	}),
-	campus: innerCampus.nullable(),
+	campus: campusBase.nullable(),
 });
 
 export type IntraQuest = z.infer<typeof intraQuestSchema>;

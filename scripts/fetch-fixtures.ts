@@ -37,7 +37,7 @@ const RESOURCES: ResourceConfig[] = [
 		maxPage: 50,
 	},
 	{
-		name: "campuses",
+		name: "campus",
 		endpoint: "/v2/campus",
 	},
 	{
@@ -85,7 +85,7 @@ const RESOURCES: ResourceConfig[] = [
 		perPage: 30,
 	},
 	{
-		name: "future_scales",
+		name: "scale_teams_future",
 		endpoint: "scale_teams?filter[future]=true",
 		maxPage: 10,
 		perPage: 30,

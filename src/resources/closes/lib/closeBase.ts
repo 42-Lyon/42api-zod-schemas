@@ -1,6 +1,6 @@
 import z from "zod";
 import { intraDate } from "../../../lib/date.js";
-import { microUser } from "../../users/lib/micro.js";
+import { microUser } from "../../users/lib/microUser.js";
 import { intraCloseKindSchema, intraCloseStateSchema } from "./enums.js";
 
 export const closeBase = z.looseObject({

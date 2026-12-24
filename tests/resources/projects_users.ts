@@ -1,4 +1,4 @@
-import { intraProjectsUserSchema } from "../../src";
+import { intraProjectsUserSchema } from "../../src/index.js";
 import { testSchemaWithFixtures } from "../lib/test-schema.js";
 
 testSchemaWithFixtures({
