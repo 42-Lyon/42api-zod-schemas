@@ -51,6 +51,10 @@ import { intraCursusKindSchema, IntraCursusKind } from "@42-lyon/42api-zod-schem
 intraCursusKindSchema.parse("main"); // the Zod schema
 IntraCursusKind.main; // "main": the values, as a const object
 const kind: IntraCursusKind = "piscine"; // the union type
+
+intraCursusKindSchema.options; // every value, as an array
+intraCursusKindSchema.extract(["main", "piscine"]); // a schema for some of the values
+intraCursusKindSchema.exclude(["main_deprecated", "piscine_deprecated"]); // or for all but some
 ```
 
 ## Schemas
@@ -89,6 +93,101 @@ Everything is exported from the package root. Each enum `IntraX` below is export
 | `/v2/user_candidatures`  | `intraUserCandidatureSchema`  | `IntraUserCandidature`  | `IntraUserCandidatureGender`                                                     |
 | `/v2/users`              | `intraUserSchema`             | `IntraUser`             | `IntraUserKind`                                                                  |
 | `/v2/users/:id`          | `intraFullUserSchema`         | `IntraFullUser`         |                                                                                  |
+
+## Using the Zod API
+
+The exported schemas are plain Zod 4 schemas, so everything Zod offers works on them. Each method returns a new schema and leaves the exported one unchanged. The examples below import `z` from `zod` and the schemas from this package.
+
+### Lists
+
+List endpoints return arrays: wrap the schema in `z.array()`.
+
+```ts
+const users = z.array(intraUserSchema).parse(await response.json());
+```
+
+### Types
+
+```ts
+type User = z.infer<typeof intraUserSchema>; // what parsing returns: the same as IntraUser
+type UserInput = z.input<typeof intraUserSchema>; // what parsing accepts: dates as string | Date
+```
+
+### Picking, omitting and adding fields
+
+```ts
+// Only the fields you need
+const userSummary = intraUserSchema.pick({ id: true, login: true, image: true });
+
+// Every field but these
+const publicUser = intraUserSchema.omit({ email: true, phone: true });
+
+// A field the schema does not declare is dropped, unless you add it
+const userWithField = intraUserSchema.extend({ some_field: z.string() });
+```
+
+### Nested schemas
+
+Every nested schema can be reached from its parent: `.shape` gives an object's fields, `.element` an array's items, and `.unwrap()` what a nullable wraps.
+
+```ts
+const cursusUserSchema = intraFullUserSchema.shape.cursus_users.element;
+const cursusSchema = cursusUserSchema.shape.cursus;
+const parentProjectSchema = intraProjectSchema.shape.parent.unwrap();
+```
+
+### Unknown fields
+
+Schemas drop the fields they don't declare. `.strict()` rejects them instead, and `.loose()` keeps them, typed `unknown`. Both only apply to the object you call them on: nested objects still drop their unknown fields. To change a nested object too, replace it with `.extend()`:
+
+```ts
+const strictUser = intraUserSchema.strict(); // fails on an unknown top-level field
+const looseUser = intraUserSchema.loose(); // keeps unknown top-level fields
+
+// Also fails on an unknown field inside image
+const strictImageUser = intraUserSchema
+	.extend({ image: intraUserSchema.shape.image.strict() })
+	.strict();
+```
+
+### Refining and transforming
+
+```ts
+// Fail on inactive users
+const activeUserSchema = intraUserSchema.refine((user) => user["active?"], "inactive user");
+
+// Parse straight into your own shape
+const userCardSchema = intraUserSchema.transform((user) => ({
+	login: user.login,
+	avatar: user.image.versions.small,
+}));
+```
+
+### Errors
+
+```ts
+const result = intraUserSchema.safeParse(payload);
+if (!result.success) {
+	z.prettifyError(result.error); // readable text, one line per issue
+	z.treeifyError(result.error); // the same errors as a tree, by field
+}
+```
+
+### JSON Schema
+
+`z.toJSONSchema()` turns a schema into a JSON Schema, for an OpenAPI document for example. Dates are parsed into `Date` objects, which JSON Schema cannot describe, so describe them as the date strings the API sends:
+
+```ts
+const userJsonSchema = z.toJSONSchema(intraUserSchema, {
+	unrepresentable: "any",
+	override: (ctx) => {
+		if (ctx.zodSchema._zod.def.type === "date") {
+			ctx.jsonSchema.type = "string";
+			ctx.jsonSchema.format = "date-time";
+		}
+	},
+});
+```
 
 ## Upgrading from 1.x
 
