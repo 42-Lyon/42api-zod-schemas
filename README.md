@@ -1,12 +1,6 @@
 # 42API-zod-schemas
 
-This package centralises Zod schemas for common 42 API resources so downstream projects can parse, validate and type responses safely.
-
-## Features
-
-- Zod schemas for several 42 API resources (users, projects, events, campuses, achievements, and more)
-- TypeScript types inferred from the Zod schemas
-- ESM-friendly exports (import only what you need)
+Zod schemas and TypeScript types for the responses of the [42 API](https://api.intra.42.fr/apidoc), so your project can validate and type what the API sends back.
 
 ## Installation
 
@@ -18,66 +12,137 @@ pnpm add @42-lyon/42api-zod-schemas
 yarn add @42-lyon/42api-zod-schemas
 ```
 
-The package is ESM-only and ships bundled `.d.ts` definitions.
+The package is ESM-only, ships its `.d.ts` files and is built on Zod 4.
 
-## Quick start
+## Usage
 
 ```ts
-import { intraUserSchema, type IntraUser } from "@42-lyon/42api-zod-schemas";
+import z from "zod";
+import { intraFullUserSchema, type IntraFullUser } from "@42-lyon/42api-zod-schemas";
 
-const response = await fetch("https://api.intra.42.fr/v2/users/cameo");
+const response = await fetch("https://api.intra.42.fr/v2/users/cameo", {
+	headers: { Authorization: `Bearer ${accessToken}` },
+});
 const payload = await response.json();
 
-// Throws on invalid payload
-const user: IntraUser = intraUserSchema.parse(payload);
+// Throws if the payload does not match
+const user: IntraFullUser = intraFullUserSchema.parse(payload);
 
-// Or keep control over the error path
-const result = intraUserSchema.safeParse(payload);
+// Or handle the error yourself
+const result = intraFullUserSchema.safeParse(payload);
 if (!result.success) {
-	console.error(result.error.format());
+	console.error(z.prettifyError(result.error));
 }
 ```
 
-### Tree-shakeable imports
+What parsing gives you:
 
-Schemas are exported individually so you can import only what you need:
+- **Dates** are parsed into `Date` objects. Fields the API can return as `null` are typed `Date | null`.
+- **Enums**: fields with a fixed set of values are typed as a union of those values. An unknown value fails the parse: if the API adds one, please open an issue.
+- **Unknown fields are kept**: every object schema is loose, so fields a schema does not list stay in the result, untyped.
+
+### Enums
+
+Each enum is exported as a Zod schema, a const object and a type:
 
 ```ts
-import { projectSchema } from "@42-lyon/42api-zod-schemas/project";
+import { intraCursusKindSchema, IntraCursusKind } from "@42-lyon/42api-zod-schemas";
+
+intraCursusKindSchema.parse("main"); // the Zod schema
+IntraCursusKind.main; // "main": the values, as a const object
+const kind: IntraCursusKind = "piscine"; // the union type
 ```
 
-## Available Schemas
+## Schemas
 
-- achievements
-- achievements_users
-- amendments
-- blocs
-- campus
-- close
-- coalitions
-- coalitions_users
-- community_services
-- cursus_users
-- events
-- events_users
-- experiences
-- flags
-- internships
-- pool
-- projects
-- projects_user
-- quests
-- scale_teams
-- scales
-- scores
-- teams
-- teams_uploads
-- teams_users
-- transactions
-- user_candidatures
-- users
+Everything is exported from the package root. Each enum `IntraX` below is exported along with its schema `intraXSchema`.
 
-Each schema is exported alongside its inferred type (e.g. `intraUserSchema` and `IntraUser`).
+| Route                    | Schema                        | Type                    | Enums                                                                            |
+| ------------------------ | ----------------------------- | ----------------------- | -------------------------------------------------------------------------------- |
+| `/v2/achievements`       | `intraAchievementSchema`      | `IntraAchievement`      | `IntraAchievementTier`, `IntraAchievementKind`                                   |
+| `/v2/achievements_users` | `intraAchievementsUserSchema` | `IntraAchievementsUser` |                                                                                  |
+| `/v2/amendments`         | `intraAmendmentSchema`        | `IntraAmendment`        | `IntraAmendmentKind`, `IntraAmendmentOrigin`                                     |
+| `/v2/blocs`              | `intraBlocSchema`             | `IntraBloc`             |                                                                                  |
+| `/v2/campus`             | `intraCampusSchema`           | `IntraCampus`           |                                                                                  |
+| `/v2/closes`             | `intraCloseSchema`            | `IntraClose`            | `IntraCloseKind`, `IntraCloseState`                                              |
+| `/v2/coalitions`         | `intraCoalitionSchema`        | `IntraCoalition`        |                                                                                  |
+| `/v2/coalitions_users`   | `intraCoalitionsUserSchema`   | `IntraCoalitionsUser`   |                                                                                  |
+| `/v2/community_services` | `intraCommunityServiceSchema` | `IntraCommunityService` | `IntraCommunityServiceState`                                                     |
+| `/v2/cursus_users`       | `intraCursusUserSchema`       | `IntraCursusUser`       | `IntraCursusKind`                                                                |
+| `/v2/events`             | `intraEventSchema`            | `IntraEvent`            | `IntraEventKind`                                                                 |
+| `/v2/events_users`       | `intraEventsUserSchema`       | `IntraEventsUser`       |                                                                                  |
+| `/v2/experiences`        | `intraExperienceSchema`       | `IntraExperience`       |                                                                                  |
+| `/v2/flags`              | `intraFlagSchema`             | `IntraFlag`             |                                                                                  |
+| `/v2/internships`        | `intraInternshipSchema`       | `IntraInternship`       | `IntraInternshipState`                                                           |
+| `/v2/pools`              | `intraPoolSchema`             | `IntraPool`             |                                                                                  |
+| `/v2/projects`           | `intraProjectSchema`          | `IntraProject`          | `IntraProjectSessionTeamBehaviour`                                               |
+| `/v2/projects_users`     | `intraProjectsUserSchema`     | `IntraProjectsUser`     | `IntraProjectsUserStatus`                                                        |
+| `/v2/quests`             | `intraQuestSchema`            | `IntraQuest`            | `IntraQuestKind`                                                                 |
+| `/v2/quests_users`       | `intraQuestsUserSchema`       | `IntraQuestsUser`       |                                                                                  |
+| `/v2/scale_teams`        | `intraScaleTeamSchema`        | `IntraScaleTeam`        |                                                                                  |
+| `/v2/scales`             | `intraScaleSchema`            | `IntraScale`            | `IntraScaleQuestionKind`, `IntraScaleQuestionRating`, `IntraScaleEvaluationKind` |
+| `/v2/scores`             | `intraScoreSchema`            | `IntraScore`            |                                                                                  |
+| `/v2/teams`              | `intraTeamSchema`             | `IntraTeam`             | `IntraTeamStatus`                                                                |
+| `/v2/teams_uploads`      | `intraTeamsUploadSchema`      | `IntraTeamsUpload`      |                                                                                  |
+| `/v2/teams_users`        | `intraTeamsUserSchema`        | `IntraTeamsUser`        |                                                                                  |
+| `/v2/transactions`       | `intraTransactionSchema`      | `IntraTransaction`      |                                                                                  |
+| `/v2/user_candidatures`  | `intraUserCandidatureSchema`  | `IntraUserCandidature`  | `IntraUserCandidatureGender`                                                     |
+| `/v2/users`              | `intraUserSchema`             | `IntraUser`             | `IntraUserKind`                                                                  |
+| `/v2/users/:id`          | `intraFullUserSchema`         | `IntraFullUser`         |                                                                                  |
+
+## Upgrading from 1.x
+
+2.0 contains breaking changes.
+
+**Renamed exports** (the old names are removed):
+
+| 1.x                                                    | 2.0                                                              |
+| ------------------------------------------------------ | ---------------------------------------------------------------- |
+| `scaleTeamSchema`, `ScaleTeam`                         | `intraScaleTeamSchema`, `IntraScaleTeam`                         |
+| `intraUserCandidaturesSchema`, `IntraUserCandidatures` | `intraUserCandidatureSchema`, `IntraUserCandidature`             |
+| `intraGenderSchema`, `IntraGender`                     | `intraUserCandidatureGenderSchema`, `IntraUserCandidatureGender` |
+| `intraQuestBaseSchema`                                 | removed: use the type `IntraQuestsUser["quest"]`                 |
+| `scaleTeamScaleSchema`                                 | removed: use the type `IntraScaleTeam["scale"]`                  |
+
+**Null dates.** 1.x parsed a `null` date as 1970-01-01. These fields are now typed `Date | null`:
+
+- amendments: `old_end_at`
+- projects: `project_sessions[].begin_at`
+- scale_teams: `begin_at`
+- teams: `scale_teams[].begin_at`, `scale_teams[].filled_at`
+- teams_users: `created_at`
+- full user: `projects_users[].marked_at`, `projects_users[].retriable_at`
+
+**Other nullable fields:** `scale.disclaimer_md` in scale_teams, and `teams[]["locked?"]`, `teams[]["closed?"]` and `teams[].users[].projects_user_id` in projects_users.
+
+**New enums.** These fields were typed `string` and are now enums: quest `kind`, team `status`, project session `team_behaviour`, scale question `kind` and `rating`, scale `evaluation.kind`, cursus `kind` in projects and quests, and achievement `tier` and `kind` and projects_user `status` in the full user.
+
+**Events keep unknown fields**, like every other schema, instead of stripping them.
+
+**Stricter URLs:** team `url` and team users `url` must be http(s) URLs, and the full user's `achievements[].users_url` must be a URL.
+
+## Contributing
+
+### Conventions
+
+- One directory per API route: `/v2/<route>` lives in `src/resources/<route>/`. Join resources (`events_users`, `projects_users`…) live in the directory of their first resource.
+- Files, schemas and types are named after the API model, in the singular: `ProjectsUser` gives `projects_user.ts`, `intraProjectsUserSchema` and `IntraProjectsUser`.
+- Enums go in `lib/enums.ts`, as `intra<Model><Field>Schema` plus an `Intra<Model><Field>` const and type, all exported from `src/index.ts`.
+- Shapes shared between schemas go in `lib/<model>Base.ts` and are not exported.
+- Objects use `z.looseObject`, and dates use `intraDate` from `src/lib/date.ts` (with `.nullable()` where the API can return `null`), never `z.coerce.date()`, which turns `null` into 1970-01-01.
+
+### Development
+
+```bash
+cp .env.example .env    # then fill in your 42 API app credentials
+npm run fetch-fixtures  # saves API responses to tests/resources/fixtures (git-ignored)
+npm test
+npm run format
+```
+
+The full users of `/v2/users/:id` are fetched by `node --loader ts-node/esm scripts/fetch-specific-users.ts`.
+
+To add a schema: add its route to `scripts/fetch-fixtures.ts`, write `tests/resources/<route>.ts` with `testSchemaWithFixtures`, and export it from `src/index.ts`.
 
 ## Links
 
