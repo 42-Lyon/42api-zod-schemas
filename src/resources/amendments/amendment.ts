@@ -1,8 +1,6 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-
-const intraAmendmentKindSchema = z.enum(["breach", "prolongation", "shortening", "other"]);
-const intraAmendmentOriginSchema = z.enum(["company", "student"]);
+import { intraAmendmentKindSchema, intraAmendmentOriginSchema } from "./lib/enums.js";
 
 export const intraAmendmentSchema = z.looseObject({
 	id: z.number(),
@@ -18,5 +16,3 @@ export const intraAmendmentSchema = z.looseObject({
 });
 
 export type IntraAmendment = z.infer<typeof intraAmendmentSchema>;
-export type IntraAmendmentKind = z.infer<typeof intraAmendmentKindSchema>;
-export type IntraAmendmentOrigin = z.infer<typeof intraAmendmentOriginSchema>;

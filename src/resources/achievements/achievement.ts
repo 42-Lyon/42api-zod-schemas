@@ -1,14 +1,12 @@
 import z from "zod";
-
-const tierSchema = z.enum(["none", "easy", "medium", "hard", "challenge"]);
-const kindSchema = z.enum(["project", "social", "pedagogy", "scolarity"]);
+import { intraAchievementKindSchema, intraAchievementTierSchema } from "./lib/enums.js";
 
 export const intraAchievementSchema = z.looseObject({
 	id: z.number(),
 	name: z.string(),
 	description: z.string(),
-	tier: tierSchema,
-	kind: kindSchema,
+	tier: intraAchievementTierSchema,
+	kind: intraAchievementKindSchema,
 	visible: z.boolean(),
 	image: z.string().nullable(),
 	nbr_of_success: z.number().nullable(),
@@ -20,8 +18,8 @@ export const intraAchievementSchema = z.looseObject({
 			id: z.number(),
 			name: z.string(),
 			description: z.string(),
-			tier: tierSchema,
-			kind: kindSchema,
+			tier: intraAchievementTierSchema,
+			kind: intraAchievementKindSchema,
 			visible: z.boolean(),
 			image: z.string().nullable(),
 			nbr_of_success: z.number().nullable(),

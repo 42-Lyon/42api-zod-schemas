@@ -1,4 +1,5 @@
 import z from "zod";
+import { intraTeamStatusSchema } from "./enums.js";
 import { intraDate } from "../../../lib/date.js";
 
 export const teamBase = z.looseObject({
@@ -9,7 +10,7 @@ export const teamBase = z.looseObject({
 	project_id: z.number(),
 	created_at: intraDate,
 	updated_at: intraDate,
-	status: z.string(),
+	status: intraTeamStatusSchema,
 	terminating_at: intraDate.nullable(),
 	users: z.array(
 		z.looseObject({

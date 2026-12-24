@@ -1,6 +1,7 @@
 import z from "zod";
 
-const kinds = [
+// Cursus kind
+export const intraCursusKindSchema = z.enum([
 	"external",
 	"external_deprecated",
 	"main",
@@ -10,10 +11,8 @@ const kinds = [
 	"piscine_deprecated",
 	"professional_training",
 	"professional_training_deprecated",
-] as const;
-
-export const intraCursusKindSchema = z.enum(kinds);
+	"test",
+]);
 
 export const IntraCursusKind = intraCursusKindSchema.enum;
-
 export type IntraCursusKind = z.infer<typeof intraCursusKindSchema>;

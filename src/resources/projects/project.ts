@@ -1,6 +1,8 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
 import { campusBase } from "../campus/lib/campusBase.js";
+import { intraCursusKindSchema } from "../cursus/lib/enums.js";
+import { intraProjectSessionTeamBehaviourSchema } from "./lib/enums.js";
 
 const intraProjectSessionSchema = z.looseObject({
 	id: z.number(),
@@ -33,7 +35,7 @@ const intraProjectSessionSchema = z.looseObject({
 			name: z.string(),
 		}),
 	),
-	team_behaviour: z.string(),
+	team_behaviour: intraProjectSessionTeamBehaviourSchema,
 	commit: z.string().nullable(),
 	minimum_mark: z.number(),
 });
@@ -71,7 +73,7 @@ export const intraProjectSchema = z.looseObject({
 			created_at: intraDate,
 			name: z.string(),
 			slug: z.string(),
-			kind: z.string(),
+			kind: intraCursusKindSchema,
 		}),
 	),
 	campus: z.array(campusBase),

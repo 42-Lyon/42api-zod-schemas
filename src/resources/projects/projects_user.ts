@@ -1,16 +1,8 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
+import { intraTeamStatusSchema } from "../teams/lib/enums.js";
 import { intraUserSchema } from "../users/user.js";
-
-export const intraProjectsUserStatusSchema = z.enum([
-	"creating_group",
-	"finished",
-	"in_progress",
-	"parent",
-	"searching_a_group",
-	"waiting_for_correction",
-	"waiting_to_start",
-]);
+import { intraProjectsUserStatusSchema } from "./lib/enums.js";
 
 const intraProjectsUserProjectSchema = z.looseObject({
 	id: z.number(),
@@ -37,7 +29,7 @@ const intraProjectsUserTeamSchema = z.looseObject({
 	project_id: z.number(),
 	created_at: intraDate,
 	updated_at: intraDate,
-	status: intraProjectsUserStatusSchema,
+	status: intraTeamStatusSchema,
 	terminating_at: intraDate.nullable(),
 	users: z.array(intraProjectsUserTeamMemberSchema),
 	"locked?": z.boolean(),

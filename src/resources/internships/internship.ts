@@ -1,15 +1,14 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
 import { intraUserSchema } from "../users/user.js";
-
-const stateSchema = z.enum(["generated", "invalidated", "need_validation", "uploaded"]);
+import { intraInternshipStateSchema } from "./lib/enums.js";
 
 export const intraInternshipSchema = z.looseObject({
 	id: z.number(),
 	administration_id: z.number(),
 	offer_id: z.number().nullable(),
 	language_id: z.number(),
-	state: stateSchema,
+	state: intraInternshipStateSchema,
 	days: z.string(),
 	user_address: z.string(),
 	user_postal: z.string(),
@@ -56,4 +55,3 @@ export const intraInternshipSchema = z.looseObject({
 });
 
 export type IntraInternship = z.infer<typeof intraInternshipSchema>;
-export type IntraInternshipState = z.infer<typeof stateSchema>;

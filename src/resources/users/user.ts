@@ -1,9 +1,13 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
 import { campusBase } from "../campus/lib/campusBase.js";
+import {
+	intraAchievementKindSchema,
+	intraAchievementTierSchema,
+} from "../achievements/lib/enums.js";
 import { intraCursusKindSchema } from "../cursus/lib/enums.js";
-
-export const intraUserKindSchema = z.enum(["external", "student", "admin"]);
+import { intraProjectsUserStatusSchema } from "../projects/lib/enums.js";
+import { intraUserKindSchema } from "./lib/enums.js";
 
 export const intraUserImageSchema = z.looseObject({
 	link: z.string().nullable(),
@@ -75,7 +79,7 @@ const intraUserProjectsUserSchema = z.looseObject({
 	id: z.number(),
 	occurrence: z.number(),
 	final_mark: z.number().nullable(),
-	status: z.string(),
+	status: intraProjectsUserStatusSchema,
 	"validated?": z.boolean().nullable(),
 	current_team_id: z.number().nullable(),
 	project: z.looseObject({
@@ -104,8 +108,8 @@ const intraUserAchievementSchema = z.looseObject({
 	id: z.number(),
 	name: z.string(),
 	description: z.string(),
-	tier: z.string(),
-	kind: z.string(),
+	tier: intraAchievementTierSchema,
+	kind: intraAchievementKindSchema,
 	visible: z.boolean(),
 	image: z.string().nullable(),
 	nbr_of_success: z.number().nullable(),

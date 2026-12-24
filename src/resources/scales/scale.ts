@@ -1,4 +1,9 @@
 import z from "zod";
+import {
+	intraScaleEvaluationKindSchema,
+	intraScaleQuestionKindSchema,
+	intraScaleQuestionRatingSchema,
+} from "./lib/enums.js";
 import { intraDate } from "../../lib/date.js";
 import { flagBase } from "../flags/lib/flagBase.js";
 
@@ -36,8 +41,8 @@ export const intraScaleSchema = z.looseObject({
 					id: z.number(),
 					name: z.string(),
 					guidelines: z.string(),
-					rating: z.string(),
-					kind: z.string(),
+					rating: intraScaleQuestionRatingSchema,
+					kind: intraScaleQuestionKindSchema,
 					questions_skills: z.array(
 						z.looseObject({
 							id: z.number(),
@@ -58,7 +63,7 @@ export const intraScaleSchema = z.looseObject({
 	evaluation: z
 		.looseObject({
 			id: z.number(),
-			kind: z.string(),
+			kind: intraScaleEvaluationKindSchema,
 		})
 		.nullable(),
 });
