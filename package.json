@@ -24,20 +24,21 @@
 		"format": "prettier --write .",
 		"prettier": "prettier --check ."
 	},
-	"dependencies": {
+	"peerDependencies": {
 		"zod": "^4.1.12"
 	},
 	"devDependencies": {
-		"@ibertran/fortytwo-intra-client": "^3.1.4",
-		"@jest/globals": "^30.2.0",
+		"@ibertran/fortytwo-intra-client": "^5.1.0",
+		"@jest/globals": "^30.5.2",
 		"@types/jest": "^30.0.0",
-		"@types/node": "^25.0.1",
-		"dotenv": "^17.2.3",
-		"jest": "^30.2.0",
-		"prettier": "^3.8.3",
-		"ts-jest": "^29.4.6",
+		"@types/node": "^26.6.12",
+		"dotenv": "^18.0.10",
+		"jest": "^30.5.2",
+		"prettier": "^3.10.3",
+		"ts-jest": "^29.4.15",
 		"ts-node": "^10.9.2",
-		"typescript": "^5.9.3"
+		"typescript": "^6.0.3",
+		"zod": "^4.6.7"
 	},
 	"files": [
 		"dist",

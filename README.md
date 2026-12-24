@@ -5,14 +5,14 @@ Zod schemas and TypeScript types for the responses of the [42 API](https://api.i
 ## Installation
 
 ```bash
-npm install @42-lyon/42api-zod-schemas
+npm install @42-lyon/42api-zod-schemas zod
 # or
-pnpm add @42-lyon/42api-zod-schemas
+pnpm add @42-lyon/42api-zod-schemas zod
 # or
-yarn add @42-lyon/42api-zod-schemas
+yarn add @42-lyon/42api-zod-schemas zod
 ```
 
-The package is ESM-only, ships its `.d.ts` files and is built on Zod 4.
+`zod` (4.1.12 or later 4.x) is a peer dependency: the schemas use your project's copy of Zod, so they work with your own schemas and Zod tools. The package is ESM-only and ships its `.d.ts` files.
 
 ## Usage
 
