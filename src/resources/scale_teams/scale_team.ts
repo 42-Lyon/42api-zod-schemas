@@ -5,7 +5,7 @@ import { questionWithAnswer } from "./lib/questionWithAnswer.js";
 import { flagBase } from "../flags/lib/flagBase.js";
 import { teamBase } from "../teams/lib/teamBase.js";
 
-export const scaleTeamScaleSchema = z.looseObject({
+const scaleTeamScaleSchema = z.looseObject({
 	id: z.number(),
 	evaluation_id: z.number(),
 	name: z.string(),
@@ -31,7 +31,7 @@ export const scaleTeamScaleSchema = z.looseObject({
 	free: z.boolean().nullable(),
 });
 
-export const scaleTeamSchema = z.looseObject({
+export const intraScaleTeamSchema = z.looseObject({
 	id: z.number(),
 	scale_id: z.number(),
 	comment: z.string().nullable(),
@@ -65,4 +65,4 @@ export const scaleTeamSchema = z.looseObject({
 	),
 });
 
-export type ScaleTeam = z.infer<typeof scaleTeamSchema>;
+export type IntraScaleTeam = z.infer<typeof intraScaleTeamSchema>;

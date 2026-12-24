@@ -1,8 +1,8 @@
 import { testSchemaWithFixtures } from "../lib/test-schema.js";
-import { intraUserCandidaturesSchema } from "../../src/index.js";
+import { intraUserCandidatureSchema } from "../../src/index.js";
 
 testSchemaWithFixtures({
-	schema: intraUserCandidaturesSchema,
+	schema: intraUserCandidatureSchema,
 	fixtureName: "user_candidatures",
 	resourceName: "user_candidature",
 	getItemLabel: (item) => `id ${item.id} (user_id: ${item.user_id})`,

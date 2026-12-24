@@ -1,7 +1,7 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
 import { intraUserSchema } from "../users/user.js";
-import { intraQuestBaseSchema } from "./quest.js";
+import { questBase } from "./lib/questBase.js";
 
 export const intraQuestsUserSchema = z.looseObject({
 	id: z.number(),
@@ -13,7 +13,7 @@ export const intraQuestsUserSchema = z.looseObject({
 	created_at: intraDate,
 	updated_at: intraDate,
 	user: intraUserSchema,
-	quest: intraQuestBaseSchema,
+	quest: questBase,
 });
 
 export type IntraQuestsUser = z.infer<typeof intraQuestsUserSchema>;

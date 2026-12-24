@@ -1,12 +1,12 @@
 import z from "zod";
 import { intraDate } from "../../lib/date.js";
-import { intraGenderSchema } from "./lib/enums.js";
+import { intraUserCandidatureGenderSchema } from "./lib/enums.js";
 
-export const intraUserCandidaturesSchema = z.looseObject({
+export const intraUserCandidatureSchema = z.looseObject({
 	id: z.number(),
 	user_id: z.number(),
 	birth_date: intraDate.nullable(),
-	gender: intraGenderSchema.nullable(),
+	gender: intraUserCandidatureGenderSchema.nullable(),
 	zip_code: z.string().nullable(),
 	country: z.string().nullable(),
 	birth_city: z.string().nullable(),
@@ -36,4 +36,4 @@ export const intraUserCandidaturesSchema = z.looseObject({
 	hidden_phone: z.boolean().nullable(),
 });
 
-export type IntraUserCandidatures = z.infer<typeof intraUserCandidaturesSchema>;
+export type IntraUserCandidature = z.infer<typeof intraUserCandidatureSchema>;
