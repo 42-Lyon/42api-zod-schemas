@@ -137,7 +137,7 @@ Requires Node 22.18 or later: the scripts in `scripts/` run as TypeScript direct
 
 ```bash
 cp .env.example .env    # then fill in your 42 API app credentials
-npm run fetch-fixtures  # saves API responses to tests/resources/fixtures (git-ignored)
+npm run fetch-fixtures  # saves API responses to tests/fixtures (git-ignored)
 npm test
 npm run format
 ```

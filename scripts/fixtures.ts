@@ -1,5 +1,5 @@
 /**
- * Every fixture saved in tests/resources/fixtures/<name>.json, grouped by the script that
+ * Every fixture saved in tests/fixtures/<name>.json, grouped by the script that
  * fetches it. tests/fixtures.test.ts checks that each one has a schema and matches it.
  *
  * Data only: imported by the scripts (run by Node) and by the tests (run by Vitest).

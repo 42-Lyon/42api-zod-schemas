@@ -35,7 +35,7 @@ async function main() {
 		scopes: SCOPES,
 	});
 
-	const fixturesDir = join(__dirname, "../tests/resources/fixtures");
+	const fixturesDir = join(__dirname, "../tests/fixtures");
 	mkdirSync(fixturesDir, { recursive: true });
 	const outputPath = join(fixturesDir, `${randomScaleTeamsFixture}.json`);
 

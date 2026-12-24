@@ -4,9 +4,9 @@ import { fileURLToPath } from "url";
 import type z from "zod";
 import { fixtureCommands } from "../../scripts/fixtures.js";
 
-const fixturesDir = join(dirname(fileURLToPath(import.meta.url)), "../resources/fixtures");
+const fixturesDir = join(dirname(fileURLToPath(import.meta.url)), "../fixtures");
 
-/** The items of tests/resources/fixtures/<name>.json. Throws, with the command to run, if missing. */
+/** The items of tests/fixtures/<name>.json. Throws, with the command to run, if missing. */
 export function loadFixture(name: string): unknown[] {
 	const path = join(fixturesDir, `${name}.json`);
 	if (!existsSync(path)) {
