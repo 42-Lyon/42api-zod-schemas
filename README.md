@@ -142,9 +142,11 @@ npm test
 npm run format
 ```
 
-The full users of `/v2/users/:id` are fetched by `node scripts/fetch-specific-users.ts`.
+`npm run fetch-fixtures` only fetches the fixtures that are missing. The full users of `/v2/users/:id` are fetched by `node scripts/fetch-specific-users.ts`, and random scale teams by `node scripts/fetch-random-scale-teams.ts`.
 
-To add a schema: add its route to `scripts/fetch-fixtures.ts`, write `tests/resources/<route>.ts` with `testSchemaWithFixtures`, and export it from `src/index.ts`.
+`npm test` checks every item of every fixture against its schema. A failing fixture lists each distinct problem once, with how many items have it and a few of their ids.
+
+To add a schema: export it from `src/index.ts`, add its fixture to `scripts/fixtures.ts`, and map the fixture to the schema in `tests/fixtures.test.ts`. The test fails if a fixture has no schema.
 
 ## Links
 
