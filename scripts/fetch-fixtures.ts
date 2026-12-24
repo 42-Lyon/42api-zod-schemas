@@ -136,6 +136,11 @@ const RESOURCES: ResourceConfig[] = [
 		maxPage: 50,
 	},
 	{
+		name: "user_candidatures",
+		endpoint: "/v2/user_candidatures",
+		maxPage: 50,
+	},
+	{
 		name: "events",
 		endpoint: "/v2/campus/9/events",
 		maxPage: 50,

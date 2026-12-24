@@ -74,6 +74,7 @@ import { projectSchema } from "@42-lyon/42api-zod-schemas/project";
 - teams_uploads
 - teams_users
 - transactions
+- user_candidatures
 - users
 
 Each schema is exported alongside its inferred type (e.g. `intraUserSchema` and `IntraUser`).

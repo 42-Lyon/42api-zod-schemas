@@ -29,4 +29,6 @@ export * from "./resources/teams/team.js";
 export * from "./resources/teams/teams_upload.js";
 export * from "./resources/teams/teams_user.js";
 export * from "./resources/transactions/transactions.js";
+export * from "./resources/user_candidatures/user_candidature.js";
+export * from "./resources/user_candidatures/lib/enums.js";
 export * from "./resources/users/users.js";
