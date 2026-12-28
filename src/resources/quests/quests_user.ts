@@ -1,0 +1,19 @@
+import z from "zod";
+import { intraDate } from "../../lib/date.js";
+import { intraUserSchema } from "../users/user.js";
+import { questBase } from "./lib/questBase.js";
+
+export const intraQuestsUserSchema = z.object({
+	id: z.number(),
+	end_at: intraDate.nullable(),
+	quest_id: z.number(),
+	validated_at: intraDate.nullable(),
+	prct: z.number().nullable(),
+	advancement: z.string().nullable(),
+	created_at: intraDate,
+	updated_at: intraDate,
+	user: intraUserSchema,
+	quest: questBase,
+});
+
+export type IntraQuestsUser = z.infer<typeof intraQuestsUserSchema>;

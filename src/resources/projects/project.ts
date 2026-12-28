@@ -1,11 +1,14 @@
 import z from "zod";
-import { innerCampus } from "../campus/lib/inner.js";
+import { intraDate } from "../../lib/date.js";
+import { campusBase } from "../campus/lib/campusBase.js";
+import { cursusBase } from "../cursus/lib/cursusBase.js";
+import { intraProjectSessionTeamBehaviourSchema } from "./lib/enums.js";
 
-const intraProjectSessionSchema = z.looseObject({
+const intraProjectSessionSchema = z.object({
 	id: z.number(),
 	solo: z.boolean().nullable(),
-	begin_at: z.coerce.date(),
-	end_at: z.coerce.date().nullable(),
+	begin_at: intraDate.nullable(),
+	end_at: intraDate.nullable(),
 	estimate_time: z.string().nullable(),
 	difficulty: z.number().nullable(),
 	objectives: z.array(z.string()).nullable(),
@@ -15,65 +18,50 @@ const intraProjectSessionSchema = z.looseObject({
 	project_id: z.number(),
 	campus_id: z.number().nullable(),
 	cursus_id: z.number().nullable(),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	max_people: z.number().nullable(),
 	is_subscriptable: z.boolean().nullable(),
 	scales: z.array(
-		z.looseObject({
+		z.object({
 			id: z.number(),
 			correction_number: z.number(),
 			is_primary: z.boolean(),
 		}),
 	),
 	uploads: z.array(
-		z.looseObject({
+		z.object({
 			id: z.number(),
 			name: z.string(),
 		}),
 	),
-	team_behaviour: z.string(),
+	team_behaviour: intraProjectSessionTeamBehaviourSchema,
 	commit: z.string().nullable(),
 	minimum_mark: z.number(),
 });
 
-export const intraProjectSchema = z.looseObject({
+const intraProjectReferenceSchema = z.object({
+	id: z.number(),
+	name: z.string(),
+	slug: z.string(),
+	url: z.httpUrl(),
+});
+
+export const intraProjectSchema = z.object({
 	id: z.number(),
 	name: z.string(),
 	slug: z.string(),
 	difficulty: z.number().nullable(),
-	parent: z
-		.looseObject({
-			id: z.number(),
-			name: z.string(),
-			slug: z.string(),
-			url: z.httpUrl(),
-		})
-		.nullable(),
-	children: z.array(
-		z.looseObject({
-			id: z.number(),
-			name: z.string(),
-			slug: z.string(),
-			url: z.httpUrl(),
-		}),
-	),
+	parent: intraProjectReferenceSchema.nullable(),
+	children: z.array(intraProjectReferenceSchema),
 	attachments: z.array(z.unknown()),
-	created_at: z.coerce.date(),
-	updated_at: z.coerce.date(),
+	created_at: intraDate,
+	updated_at: intraDate,
 	exam: z.boolean(),
 	git_id: z.number().nullable(),
 	repository: z.string().nullable(),
-	cursus: z.array(
-		z.looseObject({
-			id: z.number(),
-			created_at: z.coerce.date(),
-			name: z.string(),
-			slug: z.string(),
-			kind: z.string(),
-		}),
-	),
-	campus: z.array(innerCampus),
+	cursus: z.array(cursusBase),
+	campus: z.array(campusBase),
 	videos: z.array(z.unknown()),
 	project_sessions: z.array(intraProjectSessionSchema),
 });

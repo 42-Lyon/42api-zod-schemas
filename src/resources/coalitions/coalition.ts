@@ -1,6 +1,6 @@
 import z from "zod";
 
-export const intraCoalitionSchema = z.looseObject({
+export const intraCoalitionSchema = z.object({
 	id: z.number(),
 	name: z.string(),
 	slug: z.string(),

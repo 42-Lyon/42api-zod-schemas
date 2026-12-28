@@ -1,7 +1,7 @@
 import z from "zod";
 
 // User candidature gender
-export const intraGenderSchema = z.enum(["male", "female", "other"]);
+export const intraUserCandidatureGenderSchema = z.enum(["male", "female", "other"]);
 
-export const IntraGender = intraGenderSchema.enum;
-export type IntraGender = z.infer<typeof intraGenderSchema>;
+export const IntraUserCandidatureGender = intraUserCandidatureGenderSchema.enum;
+export type IntraUserCandidatureGender = z.infer<typeof intraUserCandidatureGenderSchema>;
