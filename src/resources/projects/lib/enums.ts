@@ -7,6 +7,7 @@ export const intraProjectsUserStatusSchema = z.enum([
 	"in_progress",
 	"parent",
 	"searching_a_group",
+	"unknown",
 	"waiting_for_correction",
 	"waiting_to_start",
 ]);

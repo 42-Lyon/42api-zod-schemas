@@ -65,7 +65,17 @@ export const byIdFixtures: ByIdFixture[] = [
 	{
 		name: "user_by_id",
 		endpoint: "/v2/users",
-		ids: ["chmaubla", "ibertran", "cameo", "cdomet-d", "ohrete", "adegas", "nguez", "gcaixeta"],
+		ids: [
+			"chmaubla",
+			"ibertran",
+			"cameo",
+			"cdomet-d",
+			"ohrete",
+			"adegas",
+			"nguez",
+			"gcaixeta",
+			"ibouabda",
+		],
 	},
 ];
 
