@@ -1,10 +1,12 @@
 /**
- * Every fixture saved in tests/fixtures/<name>.json, grouped by the script that
- * fetches it. tests/fixtures.test.ts checks that each one has a schema and matches it.
+ * Every fixture saved in tests/fixtures/<name>.json, fetched by
+ * `npm run fetch-fixtures`. tests/fixtures.test.ts checks that each one has a schema
+ * and matches it.
  *
- * Data only: imported by the scripts (run by Node) and by the tests (run by Vitest).
+ * Data only: imported by the script (run by Node) and by the tests (run by Vitest).
  */
 
+/** Fetched page by page. */
 export interface PagedFixture {
 	name: string;
 	endpoint: string;
@@ -12,15 +14,24 @@ export interface PagedFixture {
 	perPage?: number;
 }
 
+/** Each item is fetched from `${endpoint}/${id}`. */
 export interface ByIdFixture {
 	name: string;
-	/** Each item is fetched from `${endpoint}/${id}`. */
 	endpoint: string;
+	/** Numeric ids, or logins for users. */
 	ids: (number | string)[];
 }
 
-/** Fetched page by page by `npm run fetch-fixtures` (scripts/fetch-fixtures.ts). */
-export const pagedFixtures: PagedFixture[] = [
+/** Like ByIdFixture, with `count` random ids from 1 to `maxId`. */
+export interface RandomFixture {
+	name: string;
+	endpoint: string;
+	random: { count: number; maxId: number };
+}
+
+export type Fixture = PagedFixture | ByIdFixture | RandomFixture;
+
+export const fixtures: Fixture[] = [
 	{ name: "achievements", endpoint: "/v2/achievements" },
 	{ name: "achievements_users", endpoint: "/v2/achievements_users", maxPage: 10 },
 	{ name: "users", endpoint: "/v2/users", maxPage: 50 },
@@ -58,10 +69,6 @@ export const pagedFixtures: PagedFixture[] = [
 	{ name: "user_candidatures", endpoint: "/v2/user_candidatures", maxPage: 50 },
 	{ name: "events", endpoint: "/v2/campus/9/events", maxPage: 50 },
 	{ name: "events_users", endpoint: "/v2/events_users?filter[campus_id]=9", maxPage: 50 },
-];
-
-/** Fetched one item at a time by `node scripts/fetch-specific-users.ts`. */
-export const byIdFixtures: ByIdFixture[] = [
 	{
 		name: "user_by_id",
 		endpoint: "/v2/users",
@@ -77,14 +84,11 @@ export const byIdFixtures: ByIdFixture[] = [
 			"ibouabda",
 		],
 	},
+	{ name: "scale_team_by_id", endpoint: "/v2/scale_teams", ids: [10022514] },
+	{ name: "team_by_id", endpoint: "/v2/teams", ids: [7846652] },
+	{
+		name: "scale_teams_random",
+		endpoint: "/v2/scale_teams",
+		random: { count: 100, maxId: 400000 },
+	},
 ];
-
-/** Random scale teams, fetched by `node scripts/fetch-random-scale-teams.ts`. */
-export const randomScaleTeamsFixture = "scale_teams_random";
-
-/** Every fixture name, with the command that fetches it. */
-export const fixtureCommands: Record<string, string> = {
-	...Object.fromEntries(pagedFixtures.map((f) => [f.name, "npm run fetch-fixtures"])),
-	...Object.fromEntries(byIdFixtures.map((f) => [f.name, "node scripts/fetch-specific-users.ts"])),
-	[randomScaleTeamsFixture]: "node scripts/fetch-random-scale-teams.ts",
-};

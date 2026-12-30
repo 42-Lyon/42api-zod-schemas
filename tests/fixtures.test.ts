@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type z from "zod";
-import { fixtureCommands } from "../scripts/fixtures.js";
+import { fixtures } from "../scripts/fixtures.js";
 import * as S from "../src/index.js";
 import { fixtureIssues } from "./lib/fixture-issues.js";
 
@@ -24,10 +24,12 @@ const schemas: Record<string, z.ZodType> = {
 	projects_users: S.intraProjectsUserSchema,
 	quests: S.intraQuestSchema,
 	quests_users: S.intraQuestsUserSchema,
+	scale_team_by_id: S.intraScaleTeamSchema,
 	scale_teams_future: S.intraScaleTeamSchema,
 	scale_teams_random: S.intraScaleTeamSchema,
 	scales: S.intraScaleSchema,
 	scores: S.intraScoreSchema,
+	team_by_id: S.intraTeamSchema,
 	teams: S.intraTeamSchema,
 	teams_in_evaluation: S.intraTeamSchema,
 	teams_uploads: S.intraTeamsUploadSchema,
@@ -39,7 +41,7 @@ const schemas: Record<string, z.ZodType> = {
 };
 
 test("every fixture has a schema, and every schema a fixture", () => {
-	expect(Object.keys(schemas).sort()).toEqual(Object.keys(fixtureCommands).sort());
+	expect(Object.keys(schemas).sort()).toEqual(fixtures.map((f) => f.name).sort());
 });
 
 test.each(Object.entries(schemas))("%s", (name, schema) => {

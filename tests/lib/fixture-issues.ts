@@ -2,7 +2,6 @@ import { existsSync, readFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import type z from "zod";
-import { fixtureCommands } from "../../scripts/fixtures.js";
 
 const fixturesDir = join(dirname(fileURLToPath(import.meta.url)), "../fixtures");
 
@@ -10,9 +9,7 @@ const fixturesDir = join(dirname(fileURLToPath(import.meta.url)), "../fixtures")
 export function loadFixture(name: string): unknown[] {
 	const path = join(fixturesDir, `${name}.json`);
 	if (!existsSync(path)) {
-		throw new Error(
-			`Missing fixture "${name}": run ${fixtureCommands[name] ?? "npm run fetch-fixtures"}`,
-		);
+		throw new Error(`Missing fixture "${name}": run npm run fetch-fixtures`);
 	}
 	const items: unknown = JSON.parse(readFileSync(path, "utf-8"));
 	if (!Array.isArray(items) || items.length === 0) {

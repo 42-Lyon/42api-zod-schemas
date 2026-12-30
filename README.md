@@ -241,7 +241,7 @@ npm test
 npm run format
 ```
 
-`npm run fetch-fixtures` only fetches the fixtures that are missing. The full users of `/v2/users/:id` are fetched by `node scripts/fetch-specific-users.ts`, and random scale teams by `node scripts/fetch-random-scale-teams.ts`.
+`npm run fetch-fixtures` only fetches what is missing: new fixtures, and new `ids` of the fixtures fetched by id. To fetch some again, name them: `npm run fetch-fixtures -- user_by_id teams`. Naming `scale_teams_random` adds 100 random scale teams to the saved ones.
 
 `npm test` checks every item of every fixture against its schema. A failing fixture lists each distinct problem once, with how many items have it and a few of their ids.
 
